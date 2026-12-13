@@ -213,7 +213,7 @@ export function Preview({ project, track, className }: Props) {
     }
   }, [draw, project.media.duration])
 
-  // Captions use the bundled Inter; repaint once it is ready.
+  // Captions use the bundled Geist; repaint once it is ready.
   useEffect(() => {
     void ensureNoteFont().then(() => {
       if (!usePlayhead.getState().playing) draw(usePlayhead.getState().time)
@@ -225,8 +225,9 @@ export function Preview({ project, track, className }: Props) {
     soundRef.current?.update(project.sound, (p) => window.frameflow.media.url(p))
   }, [project.sound, project.media.path])
 
-  // Redraw on any visual change while paused.
-  useEffect(() => {
+  // Redraw on any visual change while paused. A layout effect: resizing the canvas clears it,
+  // and a plain effect would let one blank frame paint while a panel slides open.
+  useLayoutEffect(() => {
     if (!usePlayhead.getState().playing) draw(usePlayhead.getState().time)
   }, [scene, pixelSize, ready, draw])
 

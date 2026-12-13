@@ -1,7 +1,8 @@
 /* global document, indexedDB, innerWidth, innerHeight, outerWidth, outerHeight */
 // Shared helpers for the scripted demo sessions (studio screenshots and the demo film).
 // They drive the real web app at localhost:5199 in a headed Chromium and record a real site.
-import { rmSync } from 'node:fs'
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { chromium } from 'playwright'
 
 export const APP = process.env.FRAMEFLOW_URL ?? 'http://localhost:5199'
@@ -11,9 +12,12 @@ export const VIEWPORT = { width: 1600, height: 900 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-/** A pointer drawn into the page so screencasts show where the hand is. Not part of FrameFlow. */
+/**
+ * A pointer drawn into FrameFlow's own pages so screencasts show where the hand is. Not part of
+ * FrameFlow, and never added to the recorded site: a tab recording shows no pointer.
+ */
 const POINTER = `(() => {
-  if (window.__ffPointer) return; window.__ffPointer = true
+  if (window.__ffPointer || !location.href.startsWith(${JSON.stringify(APP)})) return; window.__ffPointer = true
   const add = () => {
     const el = document.createElement('div')
     el.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483647;pointer-events:none;transform:translate(-100px,-100px);will-change:transform'
@@ -162,4 +166,25 @@ export async function recordTake(app, site, { beforeStop } = {}) {
   await sleep(500)
   await clickEl(app, app.getByTestId('stop-recording'))
   await app.getByTestId('studio').waitFor({ timeout: 90_000 })
+}
+
+/** Films a page through Chrome's screencast. Frames arrive only when something changes. */
+export async function screencast(page, dir) {
+  mkdirSync(dir, { recursive: true })
+  const cdp = await page.context().newCDPSession(page)
+  const frames = []
+  cdp.on('Page.screencastFrame', ({ data, metadata, sessionId }) => {
+    const file = join(dir, `${String(frames.length).padStart(5, '0')}.jpg`)
+    writeFileSync(file, Buffer.from(data, 'base64'))
+    frames.push({ file, t: metadata.timestamp })
+    cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {})
+  })
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: VIEWPORT.width, maxHeight: VIEWPORT.height })
+  return {
+    now: () => Date.now() / 1000,
+    async stop() {
+      await cdp.send('Page.stopScreencast').catch(() => {})
+      return { frames, end: Date.now() / 1000 }
+    },
+  }
 }

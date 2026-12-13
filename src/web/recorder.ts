@@ -115,7 +115,7 @@ export class DisplayRecorder {
   async start(): Promise<void> {
     const { width, height } = this.size()
     const codec = await getFirstEncodableVideoCodec(['avc', 'vp9', 'av1'], { width, height })
-    if (!codec) throw new Error('This browser cannot encode video. Try a recent version of Chrome, Edge or Safari.')
+    if (!codec) throw new Error('This browser cannot encode video. Try a recent version of Chrome or Edge.')
     const output = new Output({ format: new Mp4OutputFormat({ fastStart: 'in-memory' }), target: this.target })
     const videoSource = new MediaStreamVideoTrackSource(this.video, { codec, bitrate: QUALITY_HIGH, keyFrameInterval: 2, sizeChangeBehavior: 'contain' }, { frameRate: FRAME_RATE })
     output.addVideoTrack(videoSource, { frameRate: FRAME_RATE })

@@ -119,7 +119,7 @@ function clearTicker(): void {
 
 async function beginCapture(options: StartRecordingOptions): Promise<void> {
   if (phase !== 'idle') throw new Error('A recording is already in progress.')
-  if (!displayCaptureSupported()) throw new Error('This browser can’t record the screen. Use a recent Chrome, Edge or Safari on a computer.')
+  if (!displayCaptureSupported()) throw new Error('This browser can’t record the screen. Use a recent Chrome or Edge on a computer.')
   let rec: DisplayRecorder
   try {
     rec = await DisplayRecorder.request({ systemAudio: options.systemAudio, microphone: options.microphone })

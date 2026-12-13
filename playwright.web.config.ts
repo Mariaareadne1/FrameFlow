@@ -1,5 +1,7 @@
 import { defineConfig } from '@playwright/test'
 
+const DIST = !!process.env.FRAMEFLOW_DIST
+
 /** End-to-end tests of the hosted web app in Chromium (record a tab → Moments → export). */
 export default defineConfig({
   testDir: 'tests/web',
@@ -9,7 +11,7 @@ export default defineConfig({
   reporter: [['list']],
   outputDir: 'test-results/web',
   use: {
-    baseURL: 'http://localhost:5199',
+    baseURL: DIST ? 'http://localhost:5299' : 'http://localhost:5199',
     viewport: { width: 1440, height: 900 },
     trace: 'retain-on-failure',
     // Tab capture needs a headed browser; headless Chromium refuses getDisplayMedia.
@@ -19,5 +21,8 @@ export default defineConfig({
       args: ['--auto-select-tab-capture-source-by-title=FrameFlow Demo Target'],
     },
   },
-  webServer: { command: 'npm run dev:web', url: 'http://localhost:5199/app/', reuseExistingServer: true, timeout: 60_000 },
+  // FRAMEFLOW_DIST=1 tests the production build behind the same headers Vercel sends.
+  webServer: DIST
+    ? { command: 'npm run build:web && node scripts/dev/serve-dist.mjs 5299', url: 'http://localhost:5299/app/', reuseExistingServer: false, timeout: 120_000 }
+    : { command: 'npm run dev:web', url: 'http://localhost:5199/app/', reuseExistingServer: true, timeout: 60_000 },
 })

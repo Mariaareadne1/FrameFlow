@@ -1,0 +1,13 @@
+# Only the web build's inputs go to Vercel.
+docs/
+tests/
+native/
+resources/
+build/
+scripts/demo/
+test-fixtures/
+test-results/
+playwright-report/
+out/
+release/
+dist/

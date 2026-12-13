@@ -1,1 +1,125 @@
-<!doctype html><html><body><a href="/app/">app</a></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FrameFlow · Turn a screen recording into a product film</title>
+    <meta name="description" content="Record a tab, a window or your screen. FrameFlow frames it on a backdrop and moves the camera to each thing that changed, then exports an MP4. Runs in your browser." />
+    <meta name="theme-color" content="#f5f6f7" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="FrameFlow" />
+    <meta property="og:description" content="Turn a screen recording into a product film, in your browser." />
+    <meta property="og:image" content="/media/after.webp" />
+    <script type="module" src="./landing/main.ts"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <a class="mark" href="/" aria-label="FrameFlow home">
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="24" height="24" rx="6" fill="#141619" />
+          <path d="M6 9.5V6h3.5M14.5 6H18v3.5M18 14.5V18h-3.5M9.5 18H6v-3.5" fill="none" stroke="#f5f6f7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="12" cy="12" r="2.4" fill="#E5471B" />
+        </svg>
+        <span>FrameFlow</span>
+      </a>
+      <nav class="links">
+        <a href="https://github.com/Mariaareadne1/FrameFlow">GitHub</a>
+        <a class="btn btn-sm" href="/app/">Try it now</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Turn a screen recording into a product film</h1>
+        <p class="lede">
+          Record a tab, a window or your screen. FrameFlow frames it on a backdrop and moves the camera to each thing that changed, then exports an MP4.
+        </p>
+        <div class="actions">
+          <a class="btn btn-lg" href="/app/" data-testid="try-it-now"><span class="rec" aria-hidden="true"></span>Try it now</a>
+          <span class="aside">Runs in your browser. Nothing is uploaded.</span>
+        </div>
+      </section>
+
+      <figure class="film">
+        <div class="viewfinder">
+          <video
+            src="/media/frameflow-demo.mp4"
+            poster="/media/frameflow-demo-poster.webp"
+            width="1600"
+            height="900"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Demo: a take of Meadow recorded in a browser tab, its Moments, a switch to the Signal style, the export and the finished film"
+          ></video>
+        </div>
+        <figcaption>
+          <span class="tc" data-timecode>0:00</span>
+          <span>A take of <a href="https://meadow-interactive.vercel.app">Meadow</a>, recorded in a browser tab, then edited and exported in FrameFlow. Real footage, sped up in places.</span>
+        </figcaption>
+      </figure>
+
+      <section class="steps" aria-labelledby="how">
+        <h2 id="how">How it works</h2>
+        <ol>
+          <li>
+            <span class="n">01</span>
+            <h3>Record</h3>
+            <p>Pick a browser tab, a window or the whole screen, and use your product as you normally would.</p>
+          </li>
+          <li>
+            <span class="n">02</span>
+            <h3>Moments</h3>
+            <p>Each place where something changed becomes a Moment: a camera move you can preview, nudge, retime or delete.</p>
+          </li>
+          <li>
+            <span class="n">03</span>
+            <h3>Style and export</h3>
+            <p>Choose a backdrop and a format, then export an MP4 or a GIF at up to 4K.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="compare" aria-labelledby="ba">
+        <h2 id="ba">The same second, before and after</h2>
+        <div class="pair">
+          <figure>
+            <img src="/media/before.webp" width="1280" height="720" alt="The raw tab recording of Meadow, the whole page edge to edge" loading="lazy" />
+            <figcaption><span class="tc">0:12.6</span> As recorded</figcaption>
+          </figure>
+          <figure>
+            <img src="/media/after.webp" width="1280" height="720" alt="The exported film at the same second: the page on an orange backdrop, zoomed in on the new sheep" loading="lazy" />
+            <figcaption><span class="tc">0:12.6</span> As exported, Signal style, on Moment 02</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="limits" aria-labelledby="limits">
+        <h2 id="limits">What a browser can and can’t see</h2>
+        <div class="cols">
+          <div>
+            <h3>In the browser</h3>
+            <p>
+              The browser shares the picture, not your pointer. It never tells a web page where you moved or clicked in another tab or app, so FrameFlow finds Moments from what changes on screen and labels them that way, for example “Change at 0:08”. A tab recording has no pointer in it. A window or screen recording keeps your own pointer as it was.
+            </p>
+          </div>
+          <div>
+            <h3>In the macOS app</h3>
+            <p>
+              The app records the real pointer path and every click, so Moments follow your clicks exactly and the cursor is redrawn, smooth and styled. It records system audio too. Both are built from the same source.
+            </p>
+          </div>
+        </div>
+        <a class="btn btn-lg" href="/app/"><span class="rec" aria-hidden="true"></span>Try it now</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>FrameFlow</span>
+      <a href="https://github.com/Mariaareadne1/FrameFlow">Source on GitHub</a>
+    </footer>
+  </body>
+</html>

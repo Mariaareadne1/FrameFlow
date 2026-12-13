@@ -6,7 +6,7 @@ import { blackFraction, decodeErrors, frameAt, probe, savePng } from '../support
 test('app starts, imports a video and exports a 1080p MP4', async () => {
   const { app, page, dir, library } = await launch()
   try {
-    await expect(page.getByRole('heading', { name: /Make something worth showing/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Projects', level: 1 })).toBeVisible()
     await expect(page.getByTestId('record-demo')).toBeVisible()
     await page.screenshot({ path: join(ARTIFACTS, 'home-empty.png') })
 

@@ -192,7 +192,7 @@ export function WebRecord() {
                 </Button>
               ) : (
                 <p className="text-[13px] leading-relaxed text-alert-ink" data-testid="capture-unsupported">
-                  This browser can’t record the screen. Use a recent Chrome, Edge or Safari on a computer, or import a video from Projects.
+                  This browser can’t record the screen. Use a recent Chrome or Edge on a computer, or import a video from Projects.
                 </p>
               )}
             </div>

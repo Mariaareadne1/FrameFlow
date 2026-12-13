@@ -52,12 +52,13 @@ test('editing: trims, manual zooms, styling — preview and exports stay in sync
     await openPanel(page, 'design')
     await page.waitForTimeout(300)
     const before = await previewPixel(page, 0.01, 0.5)
-    await page.getByRole('radio', { name: 'Solid #2563eb' }).click()
+    await page.getByRole('radio', { name: 'Solid #1f5f8b' }).click()
     await page.waitForTimeout(150)
     const after = await previewPixel(page, 0.01, 0.5)
     expect(after).not.toEqual(before)
-    expect(after[2]!).toBeGreaterThan(200)
-    expect(Math.abs(after[0]! - 37)).toBeLessThan(12)
+    expect(Math.abs(after[0]! - 0x1f)).toBeLessThan(12)
+    expect(Math.abs(after[1]! - 0x5f)).toBeLessThan(12)
+    expect(Math.abs(after[2]! - 0x8b)).toBeLessThan(12)
 
     // --- Framing: more padding moves the video inward in the preview ---
     await page.getByRole('slider', { name: 'Padding' }).fill('0.2')
