@@ -75,7 +75,7 @@ export function WebRecord() {
           {phase.name === 'countdown' && (
             <>
               <div className="font-mono text-[128px] leading-none tabular-nums text-ink">{phase.remaining}</div>
-              <p className="text-[15px] text-ink-2">Recording starts in a moment. Switch to what you’re showing</p>
+              <p className="text-[16px] text-ink-2">Recording starts in a moment. Switch to what you’re showing</p>
             </>
           )}
           {phase.name === 'recording' && (
@@ -126,7 +126,7 @@ export function WebRecord() {
         <div className="mx-auto flex min-h-0 w-full max-w-[1120px] flex-1 gap-8 overflow-y-auto px-8 pb-12 pt-4">
           <div className="flex min-w-0 flex-1 flex-col">
             <h1 className="font-display text-[36px] leading-[1.1]">Record a take</h1>
-            <p className="mt-2 max-w-[560px] text-[15px] leading-relaxed text-ink-2">
+            <p className="mt-2 max-w-[560px] text-[16px] leading-relaxed text-ink-2">
               Your browser asks what to share. Pick one of these, then use your product as you normally would.
             </p>
             <ul className="mt-8 grid grid-cols-3 gap-4">

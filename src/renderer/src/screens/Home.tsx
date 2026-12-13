@@ -198,7 +198,7 @@ export function Home() {
           <section className="ff-rise flex flex-wrap items-end justify-between gap-6">
             <div>
               <h1 className="font-display text-[32px] leading-[1.15] text-ink">Projects</h1>
-              <p className="mt-2 text-[15px] text-ink-2">Record your product, and FrameFlow frames it and moves the camera to what you clicked</p>
+              <p className="mt-2 text-[16px] text-ink-2">{IS_WEB ? 'Record your product, and FrameFlow frames it and moves the camera to each thing that changed' : 'Record your product, and FrameFlow frames it and moves the camera to what you clicked'}</p>
             </div>
             <div className="flex gap-2" aria-label="Create">
               <Button

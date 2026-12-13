@@ -69,7 +69,7 @@ page the one call to action, "Try it now", is orange.
 
 - **Geist** for everything, at 400 and 500. Hierarchy comes from size and colour.
 - **Geist Mono** for timecode, durations, zoom figures, keycaps and badges.
-- Scale: 11, 12, 13, 14, 16, 20, 32 px in the app; up to 64 px on the landing page. No
+- Scale: 11, 12, 13, 14, 16, 20, 24, 32 px in the app; up to 64 px on the landing page. No
   uppercase labels, no italics, no negative tracking below 20 px.
 
 ### Shape and motion

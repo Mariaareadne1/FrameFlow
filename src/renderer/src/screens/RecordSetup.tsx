@@ -83,7 +83,7 @@ export function RecordSetup() {
           {phase.name === 'countdown' && (
             <>
               <div className="font-display text-[160px] leading-none text-ink tabular-nums">{phase.remaining}</div>
-              <p className="text-[15px] text-ink-2">Get ready — recording starts in a moment.</p>
+              <p className="text-[16px] text-ink-2">Get ready — recording starts in a moment.</p>
             </>
           )}
           {phase.name === 'recording' && (
