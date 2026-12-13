@@ -29,9 +29,17 @@ describe('detectActivity', () => {
     expect(events[0]!.y).toBeLessThan(0.4)
   })
 
-  it('ignores a tiny moving pointer', () => {
-    const frames = Array.from({ length: 20 }, (_, i) => frame(i * 0.2, box(4 + i * 2, 20, 5 + i * 2, 22)))
-    expect(detectActivity(frames, W, H)).toEqual([])
+  it('ignores a moving pointer at the real analysis size', () => {
+    // 240×135 is the analysis size; a 16×22 px pointer on a 1600 px wide screen is about 3×4 px.
+    const w = 240
+    const h = 135
+    const frames = Array.from({ length: 30 }, (_, i) => {
+      const data = new Uint8Array(w * h).fill(240)
+      const px = 20 + i * 5
+      for (let y = 60; y < 64; y++) for (let x = px; x < px + 3; x++) data[y * w + x] = 10
+      return { t: i * 0.2, data }
+    })
+    expect(detectActivity(frames, w, h)).toEqual([])
   })
 
   it('ignores whole-screen changes such as scrolling', () => {
@@ -51,6 +59,23 @@ describe('detectActivity', () => {
     expect(late).toHaveLength(1)
     expect(late[0]!.x).toBeGreaterThan(0.6)
     expect(events.filter((e) => e.t > 2 && e.t < 5)).toEqual([])
+  })
+
+  it('sees a new change while something keeps moving elsewhere', () => {
+    // A small sprite wanders on the left the whole time; a panel opens on the right at 3 s.
+    const frames: GrayFrame[] = []
+    for (let i = 0; i < 25; i++) {
+      const sx = 4 + (i % 6) * 2
+      const sprite = box(sx, 16, sx + 5, 21)
+      const panel = i >= 15 ? box(44, 6, 58, 18) : null
+      frames.push(frame(i * 0.2, (x, y) => panel?.(x, y) ?? sprite(x, y)))
+    }
+    const events = detectActivity(frames, W, H)
+    const right = events.filter((e) => e.x > 0.6)
+    expect(right).toHaveLength(1)
+    expect(right[0]!.t).toBeCloseTo(2.8)
+    // The wandering sprite is one event, not one per step.
+    expect(events.filter((e) => e.x < 0.4).length).toBeLessThanOrEqual(1)
   })
 
   it('separates two changes in different places', () => {

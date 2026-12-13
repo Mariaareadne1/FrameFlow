@@ -149,12 +149,12 @@ export function WebRecord() {
             </section>
           </div>
 
-          <aside className="flex w-[300px] shrink-0 flex-col rounded-[var(--radius-sheet)] border border-line-soft bg-surface p-6">
+          <aside className="flex w-[300px] shrink-0 flex-col self-start rounded-[var(--radius-sheet)] border border-line-soft bg-surface p-6">
             <div className="text-[13px] text-ink-2">Sound</div>
             <div className="mt-2 grid grid-cols-2 gap-2" role="group" aria-label="Sound">
               {(
                 [
-                  { key: 'systemAudio', label: 'Tab or system audio', icon: Volume2 },
+                  { key: 'systemAudio', label: 'Shared audio', icon: Volume2 },
                   { key: 'microphone', label: 'Microphone', icon: Mic },
                 ] as const
               ).map((o) => {
@@ -184,7 +184,7 @@ export function WebRecord() {
               onChange={(v) => setPrefs({ countdown: Number(v) })}
               options={[{ value: '0', label: 'None' }, { value: '3', label: '3 s' }, { value: '5', label: '5 s' }]}
             />
-            <div className="mt-auto pt-10">
+            <div className="mt-8">
               {supported ? (
                 <Button variant="primary" size="lg" className="w-full" data-testid="start-recording" disabled={phase.name === 'picking'} onClick={() => void start()}>
                   {phase.name === 'picking' ? <Spinner size={14} /> : <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden />}

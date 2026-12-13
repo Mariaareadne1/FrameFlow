@@ -140,8 +140,8 @@ export function Timeline() {
   return (
     <div className="ff-rise mx-6 mb-4 flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] bg-surface shadow-[var(--shadow-soft)]" data-testid="timeline">
       <div className="flex h-11 shrink-0 items-center gap-2 border-b border-line-soft px-3">
-        <span className="font-display px-1 text-[19px] leading-none">Timeline</span>
-        <span className="text-[11.5px] text-ink-3">Source time · {segments.length > 1 ? `${segments.length - 1} cut${segments.length > 2 ? 's' : ''}` : 'no cuts'}</span>
+        <span className="font-display px-1 text-[14px] leading-5">Timeline</span>
+        <span className="font-mono text-[12px] text-ink-3">Source time · {segments.length > 1 ? `${segments.length - 1} cut${segments.length > 2 ? 's' : ''}` : 'no cuts'}</span>
         <div className="mx-2 h-5 w-px bg-line" />
         <Button size="sm" variant="ghost" onClick={addZoomAtPlayhead} data-testid="add-zoom" title="Add a Moment at the playhead (Z)">
           <Plus size={13} /> Moment <Kbd>Z</Kbd>
@@ -167,7 +167,7 @@ export function Timeline() {
             <div className="relative cursor-text" style={{ width: contentWidth }} onPointerDown={onScrubDown} data-testid="timeline-ruler">
               {ticks.map((t) => (
                 <div key={t} className="absolute top-0 h-full border-l border-line" style={{ left: x(t) }}>
-                  <span className="ml-1 font-mono text-[10px] text-ink-3">{formatTime(t, step < 1)}</span>
+                  <span className="ml-1 font-mono text-[11px] text-ink-3">{formatTime(t, step < 1)}</span>
                 </div>
               ))}
             </div>
@@ -188,7 +188,7 @@ export function Timeline() {
                   left={x(t.start)}
                   width={x(t.end) - x(t.start)}
                   selected={selection?.kind === 'trim' && selection.id === t.id}
-                  className="bg-[repeating-linear-gradient(135deg,rgba(231,169,154,0.55)_0_6px,rgba(231,169,154,0.25)_6px_12px)] ring-alert"
+                  className="bg-[repeating-linear-gradient(135deg,rgba(201,55,44,0.30)_0_6px,rgba(201,55,44,0.12)_6px_12px)] ring-alert"
                   label="Cut"
                   onPointerDown={(e, mode) => beginDrag(e, 'trim', t, mode)}
                 />
@@ -210,7 +210,7 @@ export function Timeline() {
               }}
             >
               {project.zooms.length === 0 && (
-                <div className="pointer-events-none absolute inset-y-1 left-2 flex items-center text-[11.5px] text-ink-3">Double-click to add a Moment</div>
+                <div className="pointer-events-none absolute inset-y-1 left-2 flex items-center text-[12px] text-ink-3">Double-click to add a Moment</div>
               )}
               {project.zooms.map((z) => (
                 <Block

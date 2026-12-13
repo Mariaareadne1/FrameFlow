@@ -246,7 +246,7 @@ export function Preview({ project, track, className }: Props) {
 
   return (
     <div ref={containerRef} className={`relative flex min-h-0 min-w-0 items-center justify-center ${className ?? ''}`}>
-      <div className="relative overflow-hidden rounded-[14px] shadow-[var(--shadow-canvas)] ring-1 ring-[rgba(37,38,43,0.06)] transition-[width,height] duration-200" style={{ width: box.width, height: box.height }}>
+      <div className="relative overflow-hidden rounded-[8px] shadow-[var(--shadow-canvas)] ring-1 ring-[rgba(20,22,25,0.06)]" style={{ width: box.width, height: box.height }}>
         <canvas
           ref={canvasRef}
           data-testid="preview-canvas"

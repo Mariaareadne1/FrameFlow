@@ -36,11 +36,11 @@ export function MissingMedia() {
 
   return (
     <div className="flex flex-1 items-center justify-center p-8" data-testid="missing-media">
-      <div className="ff-rise max-w-[520px] rounded-[var(--radius-sheet)] bg-surface p-10 shadow-[var(--shadow-soft)]">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-alert-soft text-alert-ink">
+      <div className="ff-rise max-w-[520px] rounded-[var(--radius-sheet)] bg-surface p-8 ring-1 ring-line-soft">
+        <span className="flex h-10 w-10 items-center justify-center rounded-[10px] bg-alert-soft text-alert-ink">
           <FileWarning size={20} />
         </span>
-        <h2 className="font-display mt-5 text-[34px] leading-tight">Where did the video go?</h2>
+        <h2 className="font-display mt-5 text-[24px] leading-tight">Where did the video go?</h2>
         <p className="mt-3 break-all text-[13px] leading-relaxed text-ink-2">
           This project uses <span className="font-mono text-[12px] text-ink">{project.media.path}</span>. It was moved, deleted, or needs your confirmation. Your edits are safe.
         </p>

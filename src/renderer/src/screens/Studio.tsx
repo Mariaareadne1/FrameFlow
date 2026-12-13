@@ -58,7 +58,7 @@ export function Studio() {
             )}
           </div>
           {(panel || inspector) && (
-            <aside key={panel ?? inspector ?? ''} className="ff-slide-in my-2 mr-3 flex w-[352px] shrink-0 flex-col overflow-hidden rounded-[var(--radius-sheet)] bg-surface shadow-[var(--shadow-lift)]" data-testid="inspector">
+            <aside key={panel ?? inspector ?? ''} className="ff-slide-in my-2 mr-3 flex w-[352px] shrink-0 flex-col overflow-hidden rounded-[var(--radius-sheet)] bg-surface ring-1 ring-line-soft shadow-[var(--shadow-lift)]" data-testid="inspector">
               {panel === 'design' && <DesignPanel project={project} />}
               {panel === 'camera' && <CameraPanel project={project} />}
               {panel === 'cursor' && <CursorPanel project={project} />}

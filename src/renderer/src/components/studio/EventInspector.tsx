@@ -23,13 +23,13 @@ function TimeField({ label, value, onChange, min, max }: { label: string; value:
       <div className="flex items-center rounded-[10px] bg-sunk focus-within:bg-surface focus-within:ring-2 focus-within:ring-accent">
         <input
           aria-label={label}
-          className="w-full bg-transparent px-3 py-2 font-mono text-[12.5px] text-ink outline-none"
+          className="w-full bg-transparent px-3 py-2 font-mono text-[13px] text-ink outline-none"
           value={text}
           onChange={(e) => setText(e.target.value)}
           onBlur={commit}
           onKeyDown={(e) => e.key === 'Enter' && (e.currentTarget as HTMLInputElement).blur()}
         />
-        <span className="pr-3 text-[11px] text-ink-3">s</span>
+        <span className="pr-3 font-mono text-[12px] text-ink-3">s</span>
       </div>
     </label>
   )
@@ -69,7 +69,7 @@ function FocusPicker({ x, y, onChange, tone = 'focus', testId = 'focus-picker', 
   return (
     <div>
       <div
-        className="relative w-full cursor-crosshair overflow-hidden rounded-[10px] shadow-[inset_0_0_0_1px_rgba(37,38,43,0.08)]"
+        className="relative w-full cursor-crosshair overflow-hidden rounded-[10px] shadow-[inset_0_0_0_1px_rgba(20,22,25,0.08)]"
         style={{ aspectRatio: `${aspect}` }}
         data-testid={testId}
         onPointerDown={(e) => {
@@ -84,7 +84,7 @@ function FocusPicker({ x, y, onChange, tone = 'focus', testId = 'focus-picker', 
           style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
         />
       </div>
-      <p className="mt-1.5 text-[11.5px] leading-snug text-ink-3">{hint}</p>
+      <p className="mt-2 text-[12px] leading-snug text-ink-3">{hint}</p>
     </div>
   )
 }
@@ -118,7 +118,7 @@ export function MomentInspector({ zoom }: { zoom: ZoomEvent }) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-[12px] font-medium text-ink-2">
             {view ? `Moment ${String(view.index).padStart(2, '0')}` : 'Moment'}
-            <Badge tone={zoom.origin === 'auto' ? 'accent' : 'neutral'}>{zoom.origin === 'auto' ? 'Automatic' : 'Edited'}</Badge>
+            <Badge tone="neutral">{zoom.origin === 'auto' ? 'Automatic' : 'Edited'}</Badge>
           </div>
           <IconButton label="Close" onClick={() => select(null)} data-testid="close-inspector">
             <X size={16} />
@@ -135,7 +135,7 @@ export function MomentInspector({ zoom }: { zoom: ZoomEvent }) {
             if (next !== (zoom.label ?? '')) set(next ? { label: next } : { label: undefined })
           }}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-          className="font-display -mx-1 mt-1 w-[calc(100%+8px)] rounded-md bg-transparent px-1 text-[30px] leading-9 text-ink outline-none placeholder:text-ink hover:bg-sunk/60 focus:bg-sunk"
+          className="font-display -mx-1 mt-1 w-[calc(100%+8px)] rounded-[6px] bg-transparent px-1 text-[22px] leading-8 text-ink outline-none placeholder:text-ink hover:bg-sunk/60 focus:bg-sunk"
         />
         {view && <p className="text-[12px] text-ink-2">{view.subtitle} · {view.status === 'cut' ? 'removed by a cut' : `${formatTime(view.outStart, true)} – ${formatTime(view.outEnd, true)}`}</p>}
         <div className="mt-4 flex gap-2">
@@ -163,14 +163,14 @@ export function MomentInspector({ zoom }: { zoom: ZoomEvent }) {
         </Section>
         <Section title="Motion">
           <div>
-            <div className="mb-1.5 text-[12.5px] text-ink">Camera move</div>
+            <div className="mb-1.5 text-[13px] text-ink">Camera move</div>
             <Segmented<EasingId> label="Camera move" value={zoom.easing} onChange={(easing) => set({ easing })} options={easings} />
           </div>
           <Slider label="Transition" value={zoom.transition} min={0.1} max={2} step={0.05} onChange={(transition) => set({ transition }, `zoom-tr-${zoom.id}`)} format={(v) => `${v.toFixed(2)} s`} />
         </Section>
         <Section title="Note" description="Shown on screen during this Moment, and exported.">
           <label className="block">
-            <span className="mb-1 block text-[12.5px] text-ink">Caption</span>
+            <span className="mb-1 block text-[13px] text-ink">Caption</span>
             <input
               aria-label="Caption"
               data-testid="moment-caption"
@@ -246,7 +246,7 @@ export function TrimInspector({ trim }: { trim: TrimRange }) {
       <div className="flex items-start justify-between px-5 pb-2 pt-5">
         <div>
           <div className="text-[12px] font-medium text-ink-2">Cut</div>
-          <div className="font-display mt-1 text-[30px] leading-9">{formatTime(trim.end - trim.start, true)} removed</div>
+          <div className="font-display mt-1 text-[22px] leading-8">{formatTime(trim.end - trim.start, true)} removed</div>
           <p className="text-[12px] text-ink-2">Source time — Moments stay attached to their footage.</p>
         </div>
         <IconButton label="Close" onClick={() => select(null)}>

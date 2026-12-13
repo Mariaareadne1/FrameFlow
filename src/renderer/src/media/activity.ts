@@ -5,7 +5,7 @@ import { openInput } from './source'
 
 /** Analysis frames per second and width: enough to catch a menu opening, cheap to decode. */
 const RATE = 6
-const WIDTH = 160
+const WIDTH = 240
 
 /**
  * Builds an "activity" cursor track for a recording without pointer telemetry: no samples,

@@ -25,8 +25,8 @@ export function Dock() {
     if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth })
   }, [section])
   return (
-    <nav ref={ref} aria-label="Studio sections" className="relative flex items-center gap-0.5 rounded-full bg-surface p-1 shadow-[var(--shadow-soft)] ring-1 ring-line/60">
-      {pill && <span aria-hidden className="absolute bottom-1 top-1 rounded-full bg-ink transition-[left,width] duration-200 ease-[var(--ease-out-soft)]" style={{ left: pill.left, width: pill.width }} />}
+    <nav ref={ref} aria-label="Studio sections" className="relative flex items-center gap-0.5 rounded-[12px] bg-surface p-1 shadow-[var(--shadow-soft)] ring-1 ring-line">
+      {pill && <span aria-hidden className="absolute bottom-1 top-1 rounded-[8px] bg-ink transition-[left,width] duration-200 ease-[var(--ease-out-soft)]" style={{ left: pill.left, width: pill.width }} />}
       {ITEMS.map(({ id, label, icon: Icon }) => (
         <button
           key={id}
@@ -36,7 +36,7 @@ export function Dock() {
             open(id)
             setMode(id === 'timeline' ? 'advanced' : 'quick')
           }}
-          className={clsx('relative z-10 flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[12.5px] font-medium transition-colors', section === id ? 'text-paper' : 'text-ink-2 hover:text-ink')}
+          className={clsx('relative z-10 flex h-8 items-center gap-2 rounded-[8px] px-3 text-[13px] font-medium transition-colors', section === id ? 'text-paper' : 'text-ink-2 hover:text-ink')}
         >
           <Icon size={14} />
           {label}

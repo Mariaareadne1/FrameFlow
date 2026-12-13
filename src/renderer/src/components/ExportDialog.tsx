@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Check, FolderOpen, TriangleAlert } from 'lucide-react'
+import { Check, Download, FolderOpen, TriangleAlert } from 'lucide-react'
+import { IS_WEB } from '../lib/runtime'
 import type { AspectRatio, ExportSettings } from '@shared/project'
 import { outputSize } from '@shared/engine/layout'
 import { keptSegments, outputDuration } from '@shared/engine/timeline'
@@ -101,9 +102,9 @@ export function ExportDialog() {
         <div className="grid grid-cols-[300px_1fr] gap-7">
           <div>
             <div className="flex items-center justify-center rounded-[14px] bg-sunk p-3" style={{ minHeight: 210 }}>
-              <LiveFrame project={project} track={track} width={project.aspectRatio === '9:16' ? 140 : project.aspectRatio === '1:1' ? 210 : 274} className="rounded-[6px] shadow-[var(--shadow-soft)]" testId="export-preview" />
+              <LiveFrame project={project} track={track} width={project.aspectRatio === '9:16' ? 140 : project.aspectRatio === '1:1' ? 210 : 274} className="rounded-[4px] shadow-[var(--shadow-soft)]" testId="export-preview" />
             </div>
-            <p className="mt-2 text-center text-[11.5px] text-ink-3">The finished composition at the playhead.</p>
+            <p className="mt-2 text-center text-[12px] text-ink-3">The finished frame at the playhead</p>
             <div className="mt-4 space-y-1.5 text-[12px]">
               <div className="flex justify-between"><span className="text-ink-2">Format</span><span className="text-ink">{isGif ? 'GIF · loops · silent' : `MP4 · H.264${project.media.hasAudio || project.sound.tracks.length > 0 ? ' · AAC' : ''}`}</span></div>
               <div className="flex justify-between"><span className="text-ink-2">Size</span><span className="font-mono text-ink">{size.width} × {size.height}</span></div>
@@ -170,14 +171,18 @@ export function ExportDialog() {
             </div>
               </>
             )}
+            {IS_WEB ? (
+              <p className="text-[13px] text-ink-2">The file downloads when it’s ready.</p>
+            ) : (
             <Row label="Save to">
               <div className="flex items-center gap-2 rounded-[12px] bg-sunk py-1.5 pl-3 pr-1.5">
-                <span className="min-w-0 flex-1 truncate text-[12.5px] text-ink" title={destination ?? undefined} data-testid="export-destination">
+                <span className="min-w-0 flex-1 truncate text-[13px] text-ink" title={destination ?? undefined} data-testid="export-destination">
                   {destination ? fileName(destination) : 'You’ll choose where to save'}
                 </span>
                 <Button size="sm" variant="secondary" onClick={() => void choose()}>Choose…</Button>
               </div>
             </Row>
+            )}
             <Button variant="primary" size="lg" className="w-full" data-testid="export-start" onClick={start} disabled={duration <= 0}>
               {isGif ? 'Export GIF' : 'Export video'}
             </Button>
@@ -188,8 +193,8 @@ export function ExportDialog() {
       {phase.name === 'running' && (
         <div className="pt-2" data-testid="export-progress">
           <div className="flex items-baseline justify-between">
-            <span className="font-display text-[64px] leading-none tabular-nums">{Math.round(phase.progress.fraction * 100)}%</span>
-            {phase.progress.totalFrames > 0 && <span className="font-mono text-[11.5px] text-ink-3 tabular-nums">frame {phase.progress.frame} / {phase.progress.totalFrames}</span>}
+            <span className="font-mono text-[48px] leading-none tabular-nums">{Math.round(phase.progress.fraction * 100)}%</span>
+            {phase.progress.totalFrames > 0 && <span className="font-mono text-[12px] text-ink-3 tabular-nums">frame {phase.progress.frame} / {phase.progress.totalFrames}</span>}
           </div>
           <p className="mt-2 text-[13px] text-ink-2">{STATUS[phase.progress.phase]}</p>
           <ProgressBar value={phase.progress.fraction} className="mt-5" />
@@ -202,7 +207,7 @@ export function ExportDialog() {
       {phase.name === 'done' && (
         <div className="pt-1" data-testid="export-done">
           <div className="flex items-center gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ok-soft text-[#2F8F5B]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-ok-soft text-ok">
               <Check size={22} strokeWidth={2.5} />
             </span>
             <div className="min-w-0">
@@ -214,7 +219,7 @@ export function ExportDialog() {
           </div>
           <div className="mt-7 flex gap-2">
             <Button className="flex-1" onClick={() => void window.frameflow.app.revealInFinder(phase.result.path)}>
-              <FolderOpen size={14} /> Show in Finder
+              {IS_WEB ? <><Download size={14} /> Download again</> : <><FolderOpen size={14} /> Show in Finder</>}
             </Button>
             <Button variant="primary" className="flex-1" onClick={() => setOpen(false)}>Done</Button>
           </div>
@@ -227,8 +232,8 @@ export function ExportDialog() {
             <TriangleAlert size={18} className="mt-0.5 shrink-0 text-alert-ink" />
             <div>
               <p className="font-medium">The export didn’t finish</p>
-              <p className="mt-1 text-[12.5px] leading-relaxed">{phase.message}</p>
-              <p className="mt-2 text-[11.5px] opacity-80">Your project is unchanged and no partial file was left behind.</p>
+              <p className="mt-1 text-[13px] leading-relaxed">{phase.message}</p>
+              <p className="mt-2 text-[12px] opacity-80">Your project is unchanged and no partial file was left behind.</p>
             </div>
           </div>
           <Button className="mt-5 w-full" onClick={() => setPhase({ name: 'setup' })}>Back</Button>

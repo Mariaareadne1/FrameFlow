@@ -49,8 +49,8 @@ export function SoundPanel({ project }: { project: Project }) {
     <div className="flex min-h-0 flex-1 flex-col" data-testid="sound-panel">
       <div className="flex items-start justify-between px-5 pb-1 pt-5">
         <div>
-          <h2 className="font-display text-[30px] leading-none">Sound</h2>
-          <p className="mt-1.5 text-[12.5px] text-ink-2">Mixed into the export, and cut with the video.</p>
+          <h2 className="font-display text-[20px] leading-7">Sound</h2>
+          <p className="mt-1.5 text-[13px] text-ink-2">Mixed into the export, and cut with the video.</p>
         </div>
         <IconButton label="Close panel" onClick={() => reset('moments')}>
           <X size={16} />
@@ -60,7 +60,7 @@ export function SoundPanel({ project }: { project: Project }) {
         <Section title="Recording">
           {hasMain ? (
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sunk text-ink-2">
+              <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-sunk text-ink-2">
                 <Volume2 size={15} />
               </span>
               <div className="flex-1">
@@ -68,15 +68,15 @@ export function SoundPanel({ project }: { project: Project }) {
               </div>
             </div>
           ) : (
-            <p className="text-[12.5px] leading-relaxed text-ink-2">This video was recorded without sound. Add narration or music below.</p>
+            <p className="text-[13px] leading-relaxed text-ink-2">This video was recorded without sound. Add narration or music below.</p>
           )}
         </Section>
         <Section title="Tracks" description="Each track starts with the video.">
-          {project.sound.tracks.length === 0 && <p className="text-[12.5px] text-ink-3">No extra tracks yet.</p>}
+          {project.sound.tracks.length === 0 && <p className="text-[13px] text-ink-3">No extra tracks yet.</p>}
           {project.sound.tracks.map((t) => (
             <div key={t.id} className="rounded-[12px] bg-sunk/70 p-3" data-testid={`sound-track-${t.kind}`}>
               <div className="flex items-center gap-2">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface text-ink-2 shadow-[var(--shadow-soft)]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-surface text-ink-2 ring-1 ring-line">
                   {t.kind === 'microphone' ? <Mic size={13} /> : <AudioLines size={13} />}
                 </span>
                 <input

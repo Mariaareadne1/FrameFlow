@@ -32,19 +32,19 @@ export function Sheet({
   if (!open) return null
   return (
     <div
-      className="ff-fade fixed inset-0 z-40 flex items-center justify-center bg-[rgba(37,38,43,0.22)] p-6 backdrop-blur-[3px]"
+      className="ff-fade fixed inset-0 z-40 flex items-center justify-center bg-[rgba(20,22,25,0.32)] p-6"
       onMouseDown={(e) => dismissable && e.target === e.currentTarget && onClose()}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className={clsx('ff-rise max-h-[92vh] overflow-y-auto rounded-[var(--radius-sheet)] bg-surface shadow-[0_30px_80px_-20px_rgba(37,38,43,0.35)]', className)}
+        className={clsx('ff-rise max-h-[92vh] overflow-y-auto rounded-[var(--radius-sheet)] bg-surface shadow-[0_24px_48px_-16px_rgba(20,22,25,0.28)]', className)}
         style={{ width }}
       >
         <div className="flex items-start justify-between px-7 pb-1 pt-6">
           <div>
-            <h2 className="font-display text-[28px] leading-none text-ink">{title}</h2>
+            <h2 className="font-display text-[20px] leading-7 text-ink">{title}</h2>
             {subtitle && <p className="mt-2 text-[13px] text-ink-2">{subtitle}</p>}
           </div>
           {dismissable && (

@@ -74,7 +74,7 @@ export function Tooltip({ text, children, side = 'bottom' }: { text: string; chi
         <span
           role="tooltip"
           className={clsx(
-            'ff-fade pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[11px] font-medium text-paper shadow-lg',
+            'ff-fade pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-[6px] bg-ink px-2 py-1 text-[12px] text-paper',
             side === 'bottom' ? 'top-full mt-1.5' : 'bottom-full mb-1.5',
           )}
         >
@@ -185,7 +185,7 @@ export function Slider({
         style={{ ['--fill' as string]: `${fill}%` }}
         onChange={(e) => onChange(Number(e.target.value))}
       />
-      {hint && <span className="mt-0.5 block text-[11px] leading-snug text-ink-3">{hint}</span>}
+      {hint && <span className="mt-1 block text-[12px] leading-snug text-ink-3">{hint}</span>}
     </label>
   )
 }
@@ -239,7 +239,7 @@ export function Spinner({ size = 16, className }: { size?: number; className?: s
 }
 
 export function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="rounded-[5px] bg-sunk px-1.5 py-px font-mono text-[10px] text-ink-2">{children}</kbd>
+  return <kbd className="rounded-[4px] bg-surface px-1.5 py-px font-mono text-[11px] text-ink-2 ring-1 ring-line">{children}</kbd>
 }
 
 export function Badge({ children, tone = 'neutral', className }: { children: ReactNode; tone?: 'neutral' | 'accent' | 'alert' | 'ok'; className?: string }) {

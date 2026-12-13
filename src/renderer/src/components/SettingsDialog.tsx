@@ -5,6 +5,7 @@ import { STYLE_PRESETS } from '@shared/styles'
 import { useApp } from '../state/appStore'
 import { Sheet } from './Modal'
 import { Button, Segmented, Toggle } from './ui'
+import { IS_WEB } from '../lib/runtime'
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -18,7 +19,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <div className="mb-1.5 text-[12.5px] text-ink">{label}</div>
+      <div className="mb-1.5 text-[13px] text-ink">{label}</div>
       {children}
     </div>
   )
@@ -54,18 +55,18 @@ export function SettingsDialog() {
         <Toggle label="Record microphone by default" checked={prefs.microphone} onChange={(microphone) => setPrefs({ microphone })} />
       </Group>
       <Group title="Library & privacy">
-        <div className="flex items-center justify-between gap-3">
-          <p className="min-w-0 truncate font-mono text-[11.5px] text-ink-2" title={info?.libraryPath}>{info?.libraryPath ?? '…'}</p>
+        {!IS_WEB && <div className="flex items-center justify-between gap-3">
+          <p className="min-w-0 truncate font-mono text-[12px] text-ink-2" title={info?.libraryPath}>{info?.libraryPath ?? '…'}</p>
           {info && (
             <Button size="sm" onClick={() => void window.frameflow.app.revealInFinder(info.libraryPath)}>
               <FolderOpen size={13} /> Reveal
             </Button>
           )}
-        </div>
-        <p className="text-[12.5px] leading-relaxed text-ink-2">Recordings, cursor data and projects stay on this Mac. FrameFlow has no accounts, no analytics and never uploads anything.</p>
+        </div>}
+        <p className="text-[13px] leading-relaxed text-ink-2">{IS_WEB ? 'Recordings and projects stay in this browser.' : 'Recordings, cursor data and projects stay on this Mac.'} FrameFlow has no accounts, no analytics and never uploads anything.</p>
       </Group>
-      <p className="pt-2 text-center text-[11.5px] text-ink-3">
-        <span className="font-display text-[15px] text-ink">FrameFlow</span> {info?.version ?? ''}
+      <p className="pt-2 text-center font-mono text-[12px] text-ink-3">
+        <span className="text-ink">FrameFlow</span> {info?.version ?? ''}
       </p>
     </Sheet>
   )
