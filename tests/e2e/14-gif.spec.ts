@@ -8,7 +8,7 @@ test('GIF export: same composition as MP4, exact timing, loops, cancellable', as
   test.setTimeout(300_000)
   const { app, page, dir, library } = await launch()
   try {
-    await openDemoProject(page, app, library, { camera: 'focus', cursorEffect: 'pulse', style: 'aura' })
+    await openDemoProject(page, app, library, { camera: 'focus', cursorEffect: 'pulse', style: 'signal' })
     // Keep 9–14 s so the GIF covers clicks and a Moment.
     await openPanel(page, 'timeline')
     for (const [a, b] of [[0, 9], [14, 30]] as const) {

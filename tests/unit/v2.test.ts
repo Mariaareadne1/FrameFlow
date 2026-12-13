@@ -160,9 +160,20 @@ describe('Follow dead zone', () => {
 
 describe('styles and cursor treatments', () => {
   test('five art directions with real backdrop presets', () => {
-    expect(STYLE_PRESETS.map((s) => s.id).sort()).toEqual(['aura', 'canvas', 'editorial', 'midnight', 'studio'])
+    expect(STYLE_PRESETS.map((s) => s.id).sort()).toEqual(['chalk', 'graphite', 'night', 'signal', 'slate'])
     for (const s of STYLE_PRESETS) {
       if (s.background.kind === 'preset') expect(BACKGROUND_PRESETS.some((b) => b.id === (s.background as { presetId: string }).presetId)).toBe(true)
+    }
+  })
+  test('2.x styles still resolve with their original look', () => {
+    const p = createProject({ name: 'x', media, cursorTrack: null, style: 'editorial' })
+    expect(p.background).toEqual({ kind: 'preset', presetId: 'ivory' })
+    expect(BACKGROUND_PRESETS.find((b) => b.id === 'ivory')?.base).toBe('#F2ECE1')
+  })
+  test('new backdrops are single-hue fields without washes or grain', () => {
+    for (const s of STYLE_PRESETS) {
+      const bg = BACKGROUND_PRESETS.find((b) => b.id === (s.background as { presetId: string }).presetId)!
+      expect(bg.layers.every((l) => l.type === 'linear')).toBe(true)
     }
   })
   test('a style changes only backdrop and frame', () => {
@@ -175,7 +186,7 @@ describe('styles and cursor treatments', () => {
   })
   test('manual look edits mark the style as custom; legacy styles stay named', () => {
     const p = createProject({ name: 'x', media, cursorTrack: null })
-    expect(p.style).toBe('editorial')
+    expect(p.style).toBe('graphite')
     expect(customizeLook(p, { frame: { ...p.frame, padding: 0.2 } }).style).toBe('custom')
     const legacyP = parseProject(legacy('v1-recording'))
     expect(customizeLook(legacyP, { frame: { ...legacyP.frame, padding: 0.2 } }).style).toBe('custom')

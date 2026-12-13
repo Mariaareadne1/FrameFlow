@@ -1,4 +1,4 @@
-import type { Background, CursorStyle, FrameStyle, LegacyStyleId, StyleId, StylePresetId } from './project'
+import type { Background, CursorStyle, FrameStyle, Legacy2StyleId, LegacyStyleId, StyleId, StylePresetId } from './project'
 
 /** A background layer description that both preview and export paint identically. */
 export type BackgroundLayer =
@@ -22,7 +22,50 @@ export interface BackgroundPreset {
   group?: 'signature' | 'classic'
 }
 
+/**
+ * The FrameFlow backdrops: flat fields with a slight tone shift inside one hue, no colour
+ * washes, no grain. Footage carries the colour; the backdrop frames it.
+ */
 export const SIGNATURE_BACKGROUNDS: readonly BackgroundPreset[] = [
+  {
+    id: 'chalk',
+    name: 'Chalk',
+    group: 'signature',
+    base: '#F1F3F5',
+    layers: [{ type: 'linear', angle: 180, stops: [[0, '#F6F7F9'], [1, '#EBEEF1']] }],
+  },
+  {
+    id: 'graphite',
+    name: 'Graphite',
+    group: 'signature',
+    base: '#D9DCE0',
+    layers: [{ type: 'linear', angle: 180, stops: [[0, '#E2E5E8'], [1, '#D1D5DA']] }],
+  },
+  {
+    id: 'slate',
+    name: 'Slate',
+    group: 'signature',
+    base: '#4A525C',
+    layers: [{ type: 'linear', angle: 180, stops: [[0, '#535C67'], [1, '#414952']] }],
+  },
+  {
+    id: 'night',
+    name: 'Night',
+    group: 'signature',
+    base: '#121417',
+    layers: [{ type: 'linear', angle: 180, stops: [[0, '#191B1F'], [1, '#0D0E11']] }],
+  },
+  {
+    id: 'signal',
+    name: 'Signal',
+    group: 'signature',
+    base: '#E5471B',
+    layers: [{ type: 'linear', angle: 180, stops: [[0, '#EA5124'], [1, '#DC4015']] }],
+  },
+]
+
+/** The FrameFlow 2.0 backdrops. Kept so 2.x projects render unchanged; not offered for new work. */
+export const LEGACY_2_BACKGROUNDS: readonly BackgroundPreset[] = [
   {
     id: 'studio',
     name: 'Studio',
@@ -81,6 +124,7 @@ export const SIGNATURE_BACKGROUNDS: readonly BackgroundPreset[] = [
     ],
   },
 ]
+
 
 /** The eight 0.1 gradients, kept so older projects render unchanged and as palette options. */
 export const CLASSIC_BACKGROUNDS: readonly BackgroundPreset[] = [
@@ -161,18 +205,13 @@ export const CLASSIC_BACKGROUNDS: readonly BackgroundPreset[] = [
   },
 ]
 
-export const BACKGROUND_PRESETS: readonly BackgroundPreset[] = [...SIGNATURE_BACKGROUNDS, ...CLASSIC_BACKGROUNDS.map((p) => ({ ...p, group: 'classic' as const }))]
-
-export const SOLID_COLORS: readonly string[] = [
-  '#0f1115',
-  '#1f2430',
-  '#f4f4f5',
-  '#ffffff',
-  '#2563eb',
-  '#7c3aed',
-  '#db2777',
-  '#059669',
+export const BACKGROUND_PRESETS: readonly BackgroundPreset[] = [
+  ...SIGNATURE_BACKGROUNDS,
+  ...LEGACY_2_BACKGROUNDS.map((p) => ({ ...p, group: 'classic' as const })),
+  ...CLASSIC_BACKGROUNDS.map((p) => ({ ...p, group: 'classic' as const })),
 ]
+
+export const SOLID_COLORS: readonly string[] = ['#ffffff', '#f1f3f5', '#9aa3ad', '#4a525c', '#121417', '#e5471b', '#1f5f8b', '#2f6b4f']
 
 export const DEFAULT_PRESET_ID = 'aurora'
 
@@ -188,9 +227,9 @@ export function resolveBackground(bg: Background): BackgroundPreset {
   return findBackgroundPreset(bg.presetId)
 }
 
-/** A 2.0 art direction: a curated backdrop and frame. Camera and cursor are independent. */
-export interface StylePreset {
-  id: StyleId
+/** An art direction: a backdrop and frame. Camera and cursor are independent. */
+export interface StylePreset<Id extends StylePresetId = StyleId> {
+  id: Id
   name: string
   description: string
   background: Background
@@ -199,43 +238,52 @@ export interface StylePreset {
 
 export const STYLE_PRESETS: readonly StylePreset[] = [
   {
-    id: 'editorial',
-    name: 'Editorial',
-    description: 'Warm ivory, soft warm shadow',
-    background: { kind: 'preset', presetId: 'ivory' },
-    frame: { padding: 0.095, radius: 18, shadow: 0.62, scale: 1, shadowTint: '#5C4630' },
+    id: 'chalk',
+    name: 'Chalk',
+    description: 'Near white, a thin shadow',
+    background: { kind: 'preset', presetId: 'chalk' },
+    frame: { padding: 0.08, radius: 12, shadow: 0.45, scale: 1, shadowTint: '#14161A' },
   },
   {
-    id: 'studio',
-    name: 'Studio',
-    description: 'Neutral and professional',
-    background: { kind: 'preset', presetId: 'studio' },
-    frame: { padding: 0.075, radius: 14, shadow: 0.55, scale: 1, shadowTint: '#1E2430' },
+    id: 'graphite',
+    name: 'Graphite',
+    description: 'Mid grey, reads on any page',
+    background: { kind: 'preset', presetId: 'graphite' },
+    frame: { padding: 0.08, radius: 12, shadow: 0.5, scale: 1, shadowTint: '#14161A' },
   },
   {
-    id: 'aura',
-    name: 'Aura',
-    description: 'Luminous colour, quiet frame',
-    background: { kind: 'preset', presetId: 'aura' },
-    frame: { padding: 0.085, radius: 20, shadow: 0.5, scale: 1, shadowTint: '#3B325F' },
+    id: 'slate',
+    name: 'Slate',
+    description: 'Cool dark grey',
+    background: { kind: 'preset', presetId: 'slate' },
+    frame: { padding: 0.075, radius: 12, shadow: 0.55, scale: 1, shadowTint: '#0B0D10' },
   },
   {
-    id: 'canvas',
-    name: 'Canvas',
-    description: 'Paper grain, matte contact shadow',
-    background: { kind: 'preset', presetId: 'paper' },
-    frame: { padding: 0.09, radius: 10, shadow: 0.42, scale: 1, shadowTint: '#4A3824' },
+    id: 'night',
+    name: 'Night',
+    description: 'Almost black, for bright apps',
+    background: { kind: 'preset', presetId: 'night' },
+    frame: { padding: 0.07, radius: 12, shadow: 0.5, scale: 1, shadowTint: '#000000' },
   },
   {
-    id: 'midnight',
-    name: 'Midnight',
-    description: 'Cinematic dark, gentle glow',
-    background: { kind: 'preset', presetId: 'midnight' },
-    frame: { padding: 0.07, radius: 14, shadow: 0.55, scale: 1, shadowTint: '#5E4E96' },
+    id: 'signal',
+    name: 'Signal',
+    description: 'The FrameFlow orange',
+    background: { kind: 'preset', presetId: 'signal' },
+    frame: { padding: 0.085, radius: 12, shadow: 0.5, scale: 1, shadowTint: '#3A1204' },
   },
 ]
 
-export const DEFAULT_STYLE: StyleId = 'editorial'
+/** FrameFlow 2.x art directions, kept so their projects keep their look and name. */
+export const LEGACY_2_STYLE_PRESETS: readonly StylePreset<Legacy2StyleId>[] = [
+  { id: 'editorial', name: 'Editorial', description: 'Warm ivory (2.x)', background: { kind: 'preset', presetId: 'ivory' }, frame: { padding: 0.095, radius: 18, shadow: 0.62, scale: 1, shadowTint: '#5C4630' } },
+  { id: 'studio', name: 'Studio', description: 'Neutral (2.x)', background: { kind: 'preset', presetId: 'studio' }, frame: { padding: 0.075, radius: 14, shadow: 0.55, scale: 1, shadowTint: '#1E2430' } },
+  { id: 'aura', name: 'Aura', description: 'Colour wash (2.x)', background: { kind: 'preset', presetId: 'aura' }, frame: { padding: 0.085, radius: 20, shadow: 0.5, scale: 1, shadowTint: '#3B325F' } },
+  { id: 'canvas', name: 'Canvas', description: 'Paper grain (2.x)', background: { kind: 'preset', presetId: 'paper' }, frame: { padding: 0.09, radius: 10, shadow: 0.42, scale: 1, shadowTint: '#4A3824' } },
+  { id: 'midnight', name: 'Midnight', description: 'Dark (2.x)', background: { kind: 'preset', presetId: 'midnight' }, frame: { padding: 0.07, radius: 14, shadow: 0.55, scale: 1, shadowTint: '#5E4E96' } },
+]
+
+export const DEFAULT_STYLE: StyleId = 'graphite'
 
 /** 0.1 presets. Only used to create legacy-identical projects in tests and to name old styles. */
 export interface LegacyStylePreset {
@@ -252,8 +300,8 @@ export const LEGACY_STYLE_PRESETS: readonly LegacyStylePreset[] = [
   { id: 'colorful', name: 'Colorful', background: { kind: 'preset', presetId: 'dusk' }, frame: { padding: 0.1, radius: 24, shadow: 0.9, scale: 1 }, cursor: { size: 1.5, smoothing: 0.65, clickEffect: true } },
 ]
 
-export function findStylePreset(id: StylePresetId): StylePreset | null {
-  return STYLE_PRESETS.find((p) => p.id === id) ?? null
+export function findStylePreset(id: StylePresetId): StylePreset<StylePresetId> | null {
+  return STYLE_PRESETS.find((p) => p.id === id) ?? LEGACY_2_STYLE_PRESETS.find((p) => p.id === id) ?? null
 }
 
 export function styleName(id: StylePresetId): string {

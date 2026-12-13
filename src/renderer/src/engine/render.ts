@@ -275,7 +275,7 @@ function drawPulse(ctx: Ctx2D, scene: RenderScene, t: number, toCanvas: ToCanvas
   }
 }
 
-/** Halo: a soft lavender disc under the pointer that swells gently on clicks. */
+/** Halo: a soft signal-orange disc under the pointer that swells gently on clicks. */
 function drawHalo(ctx: Ctx2D, scene: RenderScene, t: number, x: number, y: number, size: number, intensity: number): void {
   let swell = 0
   for (const c of scene.clicks) {
@@ -286,9 +286,9 @@ function drawHalo(ctx: Ctx2D, scene: RenderScene, t: number, x: number, y: numbe
   }
   const r = size * (0.72 + 0.3 * swell)
   const g = ctx.createRadialGradient(x, y, 0, x, y, r)
-  g.addColorStop(0, `rgba(170,154,207,${(0.42 + 0.18 * swell) * intensity})`)
-  g.addColorStop(0.7, `rgba(170,154,207,${(0.22 + 0.12 * swell) * intensity})`)
-  g.addColorStop(1, 'rgba(170,154,207,0)')
+  g.addColorStop(0, `rgba(229,71,27,${(0.3 + 0.14 * swell) * intensity})`)
+  g.addColorStop(0.7, `rgba(229,71,27,${(0.14 + 0.08 * swell) * intensity})`)
+  g.addColorStop(1, 'rgba(229,71,27,0)')
   ctx.save()
   ctx.fillStyle = g
   ctx.beginPath()
@@ -335,7 +335,7 @@ function drawSpotlight(ctx: Ctx2D, scene: RenderScene, t: number, toCanvas: ToCa
 
 const NOTE_FADE = 0.3
 const POINTER_DRAW = 0.45
-export const NOTE_FONT_FAMILY = '"Inter Variable", -apple-system, "Helvetica Neue", sans-serif'
+export const NOTE_FONT_FAMILY = '"Geist Variable", -apple-system, "Helvetica Neue", sans-serif'
 
 function smoothstep(x: number): number {
   const c = Math.max(0, Math.min(1, x))
@@ -348,7 +348,7 @@ function noteAlpha(z: ZoomEvent, t: number): number {
   return smoothstep(Math.min((t - z.start) / NOTE_FADE, (z.end - t) / NOTE_FADE))
 }
 
-/** A coral arrow drawn onto the footage, aimed from inside the frame toward the target. */
+/** A signal-orange arrow drawn onto the footage, aimed from inside the frame toward the target. */
 function drawPointer(ctx: Ctx2D, z: ZoomEvent, t: number, area: { x: number; y: number; w: number; h: number }, toCanvas: ToCanvas): void {
   if (!z.pointer) return
   const alpha = noteAlpha(z, t)
@@ -394,7 +394,7 @@ function drawPointer(ctx: Ctx2D, z: ZoomEvent, t: number, area: { x: number; y: 
   ctx.lineWidth = width * 2.4
   ctx.stroke()
   path(ctx)
-  ctx.strokeStyle = '#D07A64'
+  ctx.strokeStyle = '#E5471B'
   ctx.lineWidth = width
   ctx.stroke()
   if (progress > 0.82) {
@@ -411,7 +411,7 @@ function drawPointer(ctx: Ctx2D, z: ZoomEvent, t: number, area: { x: number; y: 
     ctx.lineWidth = width * 1.4
     ctx.strokeStyle = 'rgba(255,255,255,0.92)'
     ctx.stroke()
-    ctx.fillStyle = '#D07A64'
+    ctx.fillStyle = '#E5471B'
     ctx.fill()
   }
   ctx.restore()
@@ -470,12 +470,12 @@ function drawCaption(ctx: Ctx2D, z: ZoomEvent, t: number, layout: FrameLayout, s
   ctx.shadowColor = 'rgba(0,0,0,0.25)'
   ctx.shadowBlur = fs * 0.6
   ctx.shadowOffsetY = fs * 0.12
-  ctx.fillStyle = 'rgba(37,38,43,0.9)'
+  ctx.fillStyle = 'rgba(20,22,25,0.9)'
   ctx.beginPath()
   ctx.roundRect(x, y, w, h, Math.min(h / 2, fs * 0.9))
   ctx.fill()
   ctx.shadowColor = 'transparent'
-  ctx.fillStyle = '#F7F5F0'
+  ctx.fillStyle = '#F5F6F7'
   ctx.textAlign = 'center'
   ctx.textBaseline = 'alphabetic'
   lines.forEach((l, i) => ctx.fillText(l, v.x + v.w / 2, y + padY + fs * 0.92 + i * lineH))

@@ -1,23 +1,22 @@
 /**
- * FrameFlow mark: a composition frame with a motion path gliding to a focus point.
- * Original artwork; ink on paper with a lavender path and a coral point.
+ * FrameFlow mark: viewfinder corners around a signal-orange point, the spot the camera
+ * moves to. Flat, two colours, readable at 16 px.
  */
-export function LogoMark({ size = 28 }: { size?: number }) {
+export function LogoMark({ size = 28, ink = '#141619' }: { size?: number; ink?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect x="2.5" y="5.5" width="27" height="21" rx="6" fill="none" stroke="#25262B" strokeWidth="2" />
-      <path d="M7.5 21.5 C 12 21.5, 13 12, 19.5 12" fill="none" stroke="#AA9ACF" strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="22.5" cy="12" r="2.6" fill="#E7A99A" />
+      <path d="M4 11V6.5A2.5 2.5 0 0 1 6.5 4H11M21 4h4.5A2.5 2.5 0 0 1 28 6.5V11M28 21v4.5a2.5 2.5 0 0 1-2.5 2.5H21M11 28H6.5A2.5 2.5 0 0 1 4 25.5V21" fill="none" stroke={ink} strokeWidth="2.5" strokeLinecap="round" />
+      <circle cx="19" cy="13" r="4" fill="#E5471B" />
     </svg>
   )
 }
 
-export function Wordmark({ size = 22 }: { size?: number }) {
+export function Wordmark({ size = 16 }: { size?: number }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <LogoMark size={size + 4} />
-      <span className="font-display leading-none text-ink" style={{ fontSize: size }}>
-        Frame<em className="italic">flow</em>
+    <div className="flex items-center gap-2">
+      <LogoMark size={Math.round(size * 1.375)} />
+      <span className="font-medium leading-none tracking-[-0.01em] text-ink" style={{ fontSize: size }}>
+        FrameFlow
       </span>
     </div>
   )

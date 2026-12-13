@@ -148,7 +148,7 @@ export function ExportDialog() {
                     options={[{ value: '10', label: '10 fps' }, { value: '15', label: '15 fps' }, { value: '20', label: '20 fps' }]}
                   />
                 </Row>
-                {duration > 30 && <p className="text-[12px] leading-snug text-coral-ink">GIFs get large quickly. For clips over 30 seconds, MP4 is usually the better choice.</p>}
+                {duration > 30 && <p className="text-[12px] leading-snug text-alert-ink">GIFs get large quickly. For clips over 30 seconds, MP4 is usually the better choice.</p>}
               </>
             ) : (
               <>
@@ -202,7 +202,7 @@ export function ExportDialog() {
       {phase.name === 'done' && (
         <div className="pt-1" data-testid="export-done">
           <div className="flex items-center gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-sage-soft text-[#3f6b4c]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ok-soft text-[#2F8F5B]">
               <Check size={22} strokeWidth={2.5} />
             </span>
             <div className="min-w-0">
@@ -223,8 +223,8 @@ export function ExportDialog() {
 
       {phase.name === 'error' && (
         <div data-testid="export-error">
-          <div className="flex gap-3 rounded-[14px] bg-coral-soft p-4 text-[13px] text-[#7a3a2c]">
-            <TriangleAlert size={18} className="mt-0.5 shrink-0 text-coral-ink" />
+          <div className="flex gap-3 rounded-[14px] bg-alert-soft p-4 text-[13px] text-[#A12A20]">
+            <TriangleAlert size={18} className="mt-0.5 shrink-0 text-alert-ink" />
             <div>
               <p className="font-medium">The export didn’t finish</p>
               <p className="mt-1 text-[12.5px] leading-relaxed">{phase.message}</p>

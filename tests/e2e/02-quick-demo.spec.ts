@@ -42,7 +42,7 @@ test('Quick Demo: record → automatic Moments → export → Timeline → edit 
     expect(project.version).toBe(3)
     expect(project.media.cursorEmbedded).toBe(false)
     expect(project.camera.feel).toBe('calm')
-    expect(project.style).toBe('editorial')
+    expect(project.style).toBe('graphite')
     expect(project.cursor.effect).toBe('halo')
     expect(project.zooms.length).toBeGreaterThan(0)
     expect(project.zooms.every((z) => z.origin === 'auto')).toBe(true)

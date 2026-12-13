@@ -81,7 +81,7 @@ export function ConfirmDialog({
       <p className="text-[13px] leading-relaxed text-ink-2">{body}</p>
       <div className="mt-6 flex justify-end gap-2">
         <Button variant="ghost" onClick={onCancel}>Cancel</Button>
-        <Button variant={danger ? 'secondary' : 'primary'} className={danger ? 'text-coral-ink' : undefined} onClick={onConfirm} data-testid="confirm-action">
+        <Button variant={danger ? 'secondary' : 'primary'} className={danger ? 'text-alert-ink' : undefined} onClick={onConfirm} data-testid="confirm-action">
           {confirmLabel}
         </Button>
       </div>

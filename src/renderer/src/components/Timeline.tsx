@@ -188,7 +188,7 @@ export function Timeline() {
                   left={x(t.start)}
                   width={x(t.end) - x(t.start)}
                   selected={selection?.kind === 'trim' && selection.id === t.id}
-                  className="bg-[repeating-linear-gradient(135deg,rgba(231,169,154,0.55)_0_6px,rgba(231,169,154,0.25)_6px_12px)] ring-coral"
+                  className="bg-[repeating-linear-gradient(135deg,rgba(231,169,154,0.55)_0_6px,rgba(231,169,154,0.25)_6px_12px)] ring-alert"
                   label="Cut"
                   onPointerDown={(e, mode) => beginDrag(e, 'trim', t, mode)}
                 />
@@ -219,7 +219,7 @@ export function Timeline() {
                   left={x(z.start)}
                   width={x(z.end) - x(z.start)}
                   selected={selection?.kind === 'zoom' && selection.id === z.id}
-                  className={clsx(z.disabled ? 'bg-sunk-2 text-ink-2 ring-line' : z.origin === 'auto' ? 'bg-lavender-soft ring-lavender/70' : 'bg-lavender/55 ring-lavender-ink/60')}
+                  className={clsx(z.disabled ? 'bg-sunk-2 text-ink-2 ring-line' : z.origin === 'auto' ? 'bg-accent-soft ring-accent/70' : 'bg-accent/55 ring-accent-ink/60')}
                   label={`${z.label ? `${z.label} · ` : z.origin === 'auto' ? 'Auto ' : ''}${z.disabled ? 'off' : `${z.scale.toFixed(1)}×`}`}
                   onPointerDown={(e, mode) => beginDrag(e, 'zoom', z, mode)}
                 />
@@ -228,7 +228,7 @@ export function Timeline() {
           </Row>
 
           {/* Playhead */}
-          <div className="pointer-events-none absolute bottom-0 top-0 z-20 w-[1.5px] bg-coral-ink" style={{ left: LABEL_WIDTH + x(time) }} data-testid="playhead">
+          <div className="pointer-events-none absolute bottom-0 top-0 z-20 w-[1.5px] bg-alert-ink" style={{ left: LABEL_WIDTH + x(time) }} data-testid="playhead">
             <div className="absolute -left-[5px] top-0 h-0 w-0 border-x-[5.5px] border-t-[7px] border-x-transparent border-t-coral-ink" />
           </div>
         </div>
@@ -240,7 +240,7 @@ export function Timeline() {
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex h-12 items-stretch">
-      <div className="sticky left-0 z-10 flex shrink-0 items-center bg-surface pl-3 text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-2" style={{ width: LABEL_WIDTH }}>
+      <div className="sticky left-0 z-10 flex shrink-0 items-center bg-surface pl-3 text-[12px] font-medium text-ink-2" style={{ width: LABEL_WIDTH }}>
         {label}
       </div>
       {children}

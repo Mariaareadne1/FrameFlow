@@ -74,7 +74,7 @@ export function Transport({ project }: { project: Project }) {
           <span
             key={m.id}
             title={m.title}
-            className={m.status === 'disabled' ? 'absolute top-[22px] h-1 rounded-full bg-ink-3/50' : 'absolute top-[22px] h-1 rounded-full bg-lavender'}
+            className={m.status === 'disabled' ? 'absolute top-[22px] h-1 rounded-full bg-ink-3/50' : 'absolute top-[22px] h-1 rounded-full bg-accent'}
             style={{ left: `${(m.outStart / Math.max(total, 1e-6)) * 100}%`, width: `${Math.max(0.6, ((m.outEnd - m.outStart) / Math.max(total, 1e-6)) * 100)}%` }}
           />
         ))}

@@ -8,7 +8,7 @@ import { computeLayout, outputSize } from '../../src/shared/engine/layout'
 import type { Project } from '../../src/shared/project'
 import { STYLE_PRESETS } from '../../src/shared/styles'
 import { ARTIFACTS, exportVia, launch, openDemoProject, openPanel, savedProject, settledBox } from './helpers'
-import { FFMPEG, decodeErrors, frameAt, frameDiff, meanLuma, pixel, probe, savePng, type RgbFrame } from '../support/media'
+import { FFMPEG, decodeErrors, frameAt, frameDiff, meanLuma, pixel, probe, savePng } from '../support/media'
 
 /** Cut the 30 s demo down to 8–13 s (three clicks) and export at 720p30 to keep the suite fast. */
 async function prepareShortExport(page: Page): Promise<void> {
@@ -31,15 +31,6 @@ async function prepareShortExport(page: Page): Promise<void> {
   await page.keyboard.press('Escape')
 }
 
-function stdDevLuma(f: RgbFrame, x: number, y: number, w: number, h: number): number {
-  const vals: number[] = []
-  for (let yy = y; yy < y + h; yy++) for (let xx = x; xx < x + w; xx++) {
-    const [r, g, b] = pixel(f, xx, yy)
-    vals.push(0.2126 * r + 0.7152 * g + 0.0722 * b)
-  }
-  const mean = vals.reduce((a, b) => a + b, 0) / vals.length
-  return Math.sqrt(vals.reduce((a, b) => a + (b - mean) ** 2, 0) / vals.length)
-}
 
 test('visual styles: five art directions render distinctly into real exports', async () => {
   test.setTimeout(400_000)
@@ -63,20 +54,14 @@ test('visual styles: five art directions render distinctly into real exports', a
       const f = frameAt(out, 0.5, 640, 360)
       corner[s.id] = pixel(f, 8, 180)
       savePng(out, 2.5, join(ARTIFACTS, `style-${s.id}.png`), 640)
-      if (s.id === 'canvas') {
-        // Paper grain: visible texture in the backdrop, identical in two decodes of different frames.
-        expect(stdDevLuma(f, 4, 120, 30, 120)).toBeGreaterThan(1.2)
-        const g = frameAt(out, 3.5, 640, 360)
-        expect(frameDiff({ ...f, data: f.data.subarray(0, 640 * 3 * 20) }, { ...g, data: g.data.subarray(0, 640 * 3 * 20) })).toBeLessThan(1.5)
-      }
     }
     const lum = (c: [number, number, number]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
-    expect(lum(corner.midnight!)).toBeLessThan(40) // dark
-    expect(lum(corner.editorial!)).toBeGreaterThan(200) // light ivory
-    expect(corner.editorial![0]).toBeGreaterThan(corner.editorial![2]) // warm
-    expect(corner.studio![2]).toBeGreaterThanOrEqual(corner.studio![0] - 4) // neutral/cool
-    expect(corner.aura![2]).toBeGreaterThan(corner.aura![1]) // lavender
-    expect(corner.canvas![0] - corner.canvas![2]).toBeGreaterThan(corner.editorial![0] - corner.editorial![2]) // warmer paper
+    expect(lum(corner.night!)).toBeLessThan(40) // dark
+    expect(lum(corner.chalk!)).toBeGreaterThan(225) // near white
+    expect(Math.abs(corner.chalk![0] - corner.chalk![2])).toBeLessThan(8) // not warm
+    expect(lum(corner.graphite!)).toBeLessThan(lum(corner.chalk!))
+    expect(lum(corner.slate!)).toBeLessThan(lum(corner.graphite!))
+    expect(corner.signal![0]).toBeGreaterThan(corner.signal![2] + 120) // orange
 
     // Custom adjustments after a preset, across aspect ratios.
     await page.getByTestId('style-editorial').click()
@@ -194,7 +179,7 @@ test('preview matches export frame-for-frame (style, Moments, cursor, cuts)', as
   test.setTimeout(300_000)
   const { app, page, dir, library } = await launch()
   try {
-    await openDemoProject(page, app, library, { camera: 'focus', cursorEffect: 'halo', style: 'aura' })
+    await openDemoProject(page, app, library, { camera: 'focus', cursorEffect: 'halo', style: 'signal' })
     await openPanel(page, 'timeline')
     await page.getByTestId('add-cut').click()
     await page.getByRole('textbox', { name: 'Start' }).fill('0')

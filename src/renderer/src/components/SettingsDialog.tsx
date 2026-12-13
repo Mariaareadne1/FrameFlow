@@ -9,7 +9,7 @@ import { Button, Segmented, Toggle } from './ui'
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="border-t border-line-soft py-5 first:border-t-0 first:pt-0">
-      <h3 className="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-2">{title}</h3>
+      <h3 className="mb-3.5 text-[12px] font-medium text-ink-2">{title}</h3>
       <div className="space-y-4">{children}</div>
     </section>
   )

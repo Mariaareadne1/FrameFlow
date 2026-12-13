@@ -10,12 +10,12 @@ export interface Preferences {
   systemAudio: boolean
 }
 
-const KEY = 'frameflow.prefs.v2'
-const LEGACY_KEY = 'frameflow.prefs.v1'
-const STYLES: readonly StyleId[] = ['studio', 'editorial', 'aura', 'canvas', 'midnight']
+const KEY = 'frameflow.prefs.v3'
+const LEGACY_KEY = 'frameflow.prefs.v2'
+const STYLES: readonly StyleId[] = ['chalk', 'graphite', 'slate', 'night', 'signal']
 const FEELS: readonly CameraFeel[] = ['still', 'calm', 'follow', 'focus']
 const CURSORS: readonly CursorEffect[] = ['natural', 'halo', 'spotlight', 'pulse']
-export const DEFAULT_PREFS: Preferences = { style: 'editorial', camera: 'calm', cursor: 'halo', countdown: 3, microphone: false, systemAudio: false }
+export const DEFAULT_PREFS: Preferences = { style: 'graphite', camera: 'calm', cursor: 'halo', countdown: 3, microphone: false, systemAudio: false }
 
 function pick<T>(v: unknown, options: readonly T[], fallback: T): T {
   return options.includes(v as T) ? (v as T) : fallback

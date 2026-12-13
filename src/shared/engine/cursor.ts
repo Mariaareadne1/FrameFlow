@@ -1,4 +1,4 @@
-import type { CursorSample, CursorTrack, Point } from '../project'
+import type { ClickEvent, CursorSample, CursorTrack, Point } from '../project'
 import { clamp } from './timeline'
 
 /** Rate at which smoothed paths are precomputed. Lookups interpolate between entries. */
@@ -146,7 +146,7 @@ export function buildCameraPath(samples: readonly CursorSample[], duration: numb
 /** Validates and sanitizes untrusted cursor JSON. Returns null if unusable. */
 export function parseCursorTrack(raw: unknown): CursorTrack | null {
   if (!raw || typeof raw !== 'object') return null
-  const obj = raw as { samples?: unknown; clicks?: unknown; version?: unknown }
+  const obj = raw as { samples?: unknown; clicks?: unknown; version?: unknown; source?: unknown }
   if (!Array.isArray(obj.samples)) return null
   const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
   const samples: CursorSample[] = []
@@ -160,10 +160,14 @@ export function parseCursorTrack(raw: unknown): CursorTrack | null {
   if (Array.isArray(obj.clicks)) {
     for (const c of obj.clicks) {
       if (c && typeof c === 'object' && finite(c.t) && finite(c.x) && finite(c.y)) {
-        clicks.push({ t: Math.max(0, c.t), x: clamp(c.x, 0, 1), y: clamp(c.y, 0, 1), button: c.button === 'right' ? 'right' : 'left' })
+        const click: ClickEvent = { t: Math.max(0, c.t), x: clamp(c.x, 0, 1), y: clamp(c.y, 0, 1), button: c.button === 'right' ? 'right' : 'left' }
+        if (c.kind === 'change') click.kind = 'change'
+        clicks.push(click)
       }
     }
     clicks.sort((a, b) => a.t - b.t)
   }
-  return { version: finite(obj.version) ? obj.version : 1, samples, clicks }
+  const track: CursorTrack = { version: finite(obj.version) ? obj.version : 1, samples, clicks }
+  if (obj.source === 'activity') track.source = 'activity'
+  return track
 }

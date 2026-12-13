@@ -9,6 +9,8 @@ import { projectFromRecording } from './lib/projectFlow'
 import { errorMessage } from './lib/format'
 import { Home } from './screens/Home'
 import { RecordSetup } from './screens/RecordSetup'
+import { WebRecord } from './screens/WebRecord'
+import { IS_WEB } from './lib/runtime'
 import { Processing } from './screens/Processing'
 import { Studio } from './screens/Studio'
 import { SettingsDialog } from './components/SettingsDialog'
@@ -30,7 +32,7 @@ function useCaptureLifecycle(): void {
             useApp.getState().navigate({ name: 'home' })
           })
       } else if (event.type === 'error') {
-        app.toast('error', event.message)
+        app.toast(event.code === 'microphone' ? 'info' : 'error', event.message)
       }
     })
   }, [])
@@ -46,8 +48,8 @@ function Toasts() {
           key={t.id}
           role={t.kind === 'error' ? 'alert' : 'status'}
           className={clsx(
-            'ff-rise pointer-events-auto flex items-start gap-3 rounded-[14px] px-4 py-3 text-[13px] shadow-[var(--shadow-lift)]',
-            t.kind === 'error' ? 'bg-coral-soft text-[#7a3a2c]' : 'bg-ink text-paper',
+            'ff-rise pointer-events-auto flex items-start gap-3 rounded-[12px] px-4 py-3 text-[13px] shadow-[var(--shadow-lift)]',
+            t.kind === 'error' ? 'bg-alert-soft text-alert-ink ring-1 ring-alert/20' : 'bg-ink text-paper',
           )}
         >
           <span className="flex-1 leading-snug">{t.message}</span>
@@ -72,7 +74,7 @@ export function App() {
       screen = <Home />
       break
     case 'record':
-      screen = <RecordSetup />
+      screen = IS_WEB ? <WebRecord /> : <RecordSetup />
       break
     case 'processing':
       screen = <Processing />

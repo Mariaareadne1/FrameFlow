@@ -15,4 +15,5 @@ tests/.artifacts/
 *.webm
 *.mov
 !docs/media/*.mp4
+!src/web/public/media/*.mp4
 *.tsbuildinfo

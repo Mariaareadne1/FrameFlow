@@ -50,7 +50,7 @@ function PanelHeader({ title, subtitle }: { title: string; subtitle: string }) {
 
 function Notice({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-5 mt-3 flex gap-2.5 rounded-[12px] bg-lavender-soft/70 p-3.5 text-[12px] leading-relaxed text-[#4c3f72]" data-testid="panel-notice">
+    <div className="mx-5 mt-3 flex gap-2.5 rounded-[12px] bg-accent-soft/70 p-3.5 text-[12px] leading-relaxed text-[#8A2A0A]" data-testid="panel-notice">
       <Info size={15} className="mt-0.5 shrink-0" />
       <div>{children}</div>
     </div>
@@ -148,12 +148,12 @@ export function DesignPanel({ project }: { project: Project }) {
                 />
               )
             })}
-            <label className="relative h-6 w-6 cursor-pointer overflow-hidden rounded-full" title="Custom colour" style={{ background: 'conic-gradient(#e7a99a, #f3d48b, #a8d5b0, #8db2ec, #aa9acf, #e7a99a)' }}>
+            <label className="relative h-6 w-6 cursor-pointer overflow-hidden rounded-full" title="Custom colour" style={{ background: 'conic-gradient(#E5471B, #F2C14E, #7CC49A, #9AA3AD, #E5471B, #E5471B)' }}>
               <input
                 type="color"
                 aria-label="Custom colour"
                 className="absolute inset-0 cursor-pointer opacity-0"
-                value={project.background.kind === 'solid' ? project.background.color : '#f7f5f0'}
+                value={project.background.kind === 'solid' ? project.background.color : '#F5F6F7'}
                 onChange={(e) => setBackground({ kind: 'solid', color: e.target.value }, 'bg-custom')}
               />
             </label>
@@ -199,7 +199,7 @@ const FEELS: ReadonlyArray<{ id: CameraFeel; name: string; description: string; 
     art: (
       <>
         <rect x="8" y="8" width="64" height="40" rx="5" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.5" />
-        <path d="M18 40 C 30 40, 34 18, 56 18" fill="none" stroke="#AA9ACF" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="1 4" />
+        <path d="M18 40 C 30 40, 34 18, 56 18" fill="none" stroke="#E5471B" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="1 4" />
         <rect x="42" y="10" width="26" height="17" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
       </>
     ),
@@ -212,7 +212,7 @@ const FEELS: ReadonlyArray<{ id: CameraFeel; name: string; description: string; 
       <>
         <rect x="8" y="8" width="64" height="40" rx="5" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.5" />
         <rect x="30" y="19" width="20" height="13" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
-        <circle cx="40" cy="25.5" r="2.5" fill="#E7A99A" />
+        <circle cx="40" cy="25.5" r="2.5" fill="#E5471B" />
       </>
     ),
   },
@@ -283,7 +283,7 @@ export function CameraPanel({ project }: { project: Project }) {
 const ARROW = 'M0 0 L0 23.5 L5.6 18.2 L9.4 27.2 L13.4 25.5 L9.7 16.7 L17.2 16.7 Z'
 
 function Pointer({ x, y }: { x: number; y: number }) {
-  return <path d={ARROW} transform={`translate(${x} ${y}) scale(0.62)`} fill="#fff" stroke="#25262B" strokeWidth="1.6" strokeLinejoin="round" />
+  return <path d={ARROW} transform={`translate(${x} ${y}) scale(0.62)`} fill="#fff" stroke="#141619" strokeWidth="1.6" strokeLinejoin="round" />
 }
 
 const TREATMENTS: ReadonlyArray<{ id: CursorEffect; name: string; description: string; art: ReactNode }> = [
@@ -294,7 +294,7 @@ const TREATMENTS: ReadonlyArray<{ id: CursorEffect; name: string; description: s
     description: 'A soft ring of light',
     art: (
       <>
-        <circle cx="38" cy="18" r="13" fill="#AA9ACF" fillOpacity=".35" />
+        <circle cx="38" cy="18" r="13" fill="#E5471B" fillOpacity=".35" />
         <circle cx="38" cy="18" r="10" fill="none" stroke="#fff" strokeWidth="1.5" />
         <Pointer x={38} y={18} />
       </>
@@ -308,8 +308,8 @@ const TREATMENTS: ReadonlyArray<{ id: CursorEffect; name: string; description: s
       <>
         <defs>
           <radialGradient id="ff-spot" cx="0.47" cy="0.5" r="0.6">
-            <stop offset="0.35" stopColor="#25262B" stopOpacity="0" />
-            <stop offset="1" stopColor="#25262B" stopOpacity=".35" />
+            <stop offset="0.35" stopColor="#141619" stopOpacity="0" />
+            <stop offset="1" stopColor="#141619" stopOpacity=".35" />
           </radialGradient>
         </defs>
         <rect x="4" y="2" width="72" height="52" rx="6" fill="url(#ff-spot)" />
@@ -323,8 +323,8 @@ const TREATMENTS: ReadonlyArray<{ id: CursorEffect; name: string; description: s
     description: 'A ripple on each click',
     art: (
       <>
-        <circle cx="36" cy="22" r="16" fill="none" stroke="#AA9ACF" strokeOpacity=".45" strokeWidth="1.5" />
-        <circle cx="36" cy="22" r="9" fill="#8db2ec" fillOpacity=".25" stroke="#fff" strokeWidth="1.5" />
+        <circle cx="36" cy="22" r="16" fill="none" stroke="#E5471B" strokeOpacity=".45" strokeWidth="1.5" />
+        <circle cx="36" cy="22" r="9" fill="#9AA3AD" fillOpacity=".25" stroke="#fff" strokeWidth="1.5" />
         <Pointer x={36} y={22} />
       </>
     ),

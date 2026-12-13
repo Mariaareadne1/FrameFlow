@@ -37,7 +37,7 @@ export function MissingMedia() {
   return (
     <div className="flex flex-1 items-center justify-center p-8" data-testid="missing-media">
       <div className="ff-rise max-w-[520px] rounded-[var(--radius-sheet)] bg-surface p-10 shadow-[var(--shadow-soft)]">
-        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-coral-soft text-coral-ink">
+        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-alert-soft text-alert-ink">
           <FileWarning size={20} />
         </span>
         <h2 className="font-display mt-5 text-[34px] leading-tight">Where did the video go?</h2>

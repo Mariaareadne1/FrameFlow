@@ -84,7 +84,7 @@ export function SoundPanel({ project }: { project: Project }) {
                   defaultValue={t.label}
                   onBlur={(e) => e.target.value.trim() !== t.label && apply((p) => updateSoundTrack(p, t.id, { label: e.target.value.trim() }))}
                   onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-                  className="min-w-0 flex-1 rounded-md bg-transparent px-1 text-[13px] font-medium text-ink outline-none focus:bg-surface focus:ring-2 focus:ring-lavender"
+                  className="min-w-0 flex-1 rounded-md bg-transparent px-1 text-[13px] font-medium text-ink outline-none focus:bg-surface focus:ring-2 focus:ring-accent"
                 />
                 <IconButton label={`Remove ${t.label}`} onClick={() => apply((p) => removeSoundTrack(p, t.id))}>
                   <Trash2 size={14} />

@@ -20,7 +20,7 @@ function TimeField({ label, value, onChange, min, max }: { label: string; value:
   return (
     <label className="block">
       <span className="mb-1 block text-[12px] text-ink-2">{label}</span>
-      <div className="flex items-center rounded-[10px] bg-sunk focus-within:bg-surface focus-within:ring-2 focus-within:ring-lavender">
+      <div className="flex items-center rounded-[10px] bg-sunk focus-within:bg-surface focus-within:ring-2 focus-within:ring-accent">
         <input
           aria-label={label}
           className="w-full bg-transparent px-3 py-2 font-mono text-[12.5px] text-ink outline-none"
@@ -48,7 +48,7 @@ function FocusPicker({ x, y, onChange, tone = 'focus', testId = 'focus-picker', 
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
     const paint = () => {
-      ctx.fillStyle = '#efeee9'
+      ctx.fillStyle = '#ECEEF0'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       if (video && video.readyState >= 2) ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
     }
@@ -80,7 +80,7 @@ function FocusPicker({ x, y, onChange, tone = 'focus', testId = 'focus-picker', 
       >
         <canvas ref={canvasRef} width={480} height={Math.round(480 / aspect)} className="h-full w-full" />
         <div
-          className={tone === 'pointer' ? 'pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-coral/60 shadow-[0_0_0_1.5px_var(--color-coral-ink)]' : 'pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-lavender/40 shadow-[0_0_0_1.5px_var(--color-ink)]'}
+          className={tone === 'pointer' ? 'pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-alert/60 shadow-[0_0_0_1.5px_var(--color-coral-ink)]' : 'pointer-events-none absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-accent/40 shadow-[0_0_0_1.5px_var(--color-ink)]'}
           style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
         />
       </div>
@@ -116,9 +116,9 @@ export function MomentInspector({ zoom }: { zoom: ZoomEvent }) {
     <div className="flex min-h-0 flex-1 flex-col" data-testid="moment-inspector">
       <div className="px-5 pb-2 pt-5">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-2">
+          <div className="flex items-center gap-1.5 text-[12px] font-medium text-ink-2">
             {view ? `Moment ${String(view.index).padStart(2, '0')}` : 'Moment'}
-            <Badge tone={zoom.origin === 'auto' ? 'lavender' : 'neutral'}>{zoom.origin === 'auto' ? 'Automatic' : 'Edited'}</Badge>
+            <Badge tone={zoom.origin === 'auto' ? 'accent' : 'neutral'}>{zoom.origin === 'auto' ? 'Automatic' : 'Edited'}</Badge>
           </div>
           <IconButton label="Close" onClick={() => select(null)} data-testid="close-inspector">
             <X size={16} />
@@ -183,7 +183,7 @@ export function MomentInspector({ zoom }: { zoom: ZoomEvent }) {
                 if (next !== (zoom.caption ?? '')) set(next ? { caption: next } : { caption: undefined })
               }}
               onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-              className="w-full rounded-[10px] bg-sunk px-3 py-2 text-[13px] text-ink outline-none placeholder:text-ink-3 focus:bg-surface focus:ring-2 focus:ring-lavender"
+              className="w-full rounded-[10px] bg-sunk px-3 py-2 text-[13px] text-ink outline-none placeholder:text-ink-3 focus:bg-surface focus:ring-2 focus:ring-accent"
             />
           </label>
           {zoom.caption && (
@@ -245,7 +245,7 @@ export function TrimInspector({ trim }: { trim: TrimRange }) {
     <div className="flex min-h-0 flex-1 flex-col" data-testid="trim-inspector">
       <div className="flex items-start justify-between px-5 pb-2 pt-5">
         <div>
-          <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-2">Cut</div>
+          <div className="text-[12px] font-medium text-ink-2">Cut</div>
           <div className="font-display mt-1 text-[30px] leading-9">{formatTime(trim.end - trim.start, true)} removed</div>
           <p className="text-[12px] text-ink-2">Source time — Moments stay attached to their footage.</p>
         </div>

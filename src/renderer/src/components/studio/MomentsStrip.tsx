@@ -37,7 +37,7 @@ function MomentCard({ moment, project, scene, selected, onSelect }: { moment: Mo
         {vp && (
           <span
             aria-hidden
-            className="absolute rounded-[3px] border-[1.5px] border-lavender shadow-[0_0_0_999px_rgba(37,38,43,0.18)]"
+            className="absolute rounded-[3px] border-[1.5px] border-accent shadow-[0_0_0_999px_rgba(37,38,43,0.18)]"
             style={{ left: `${vp.x * 100}%`, top: `${vp.y * 100}%`, width: `${vp.w * 100}%`, height: `${vp.h * 100}%` }}
           />
         )}
@@ -47,8 +47,8 @@ function MomentCard({ moment, project, scene, selected, onSelect }: { moment: Mo
         <div className="font-display truncate text-[18px] leading-6 text-ink">{moment.title}</div>
         <div className="truncate text-[11.5px] text-ink-2">{moment.subtitle}</div>
         <div className="mt-1.5 flex gap-1">
-          <Badge tone={moment.status === 'active' ? 'lavender' : moment.status === 'cut' ? 'coral' : 'neutral'}>{moment.treatment}</Badge>
-          {moment.hasNote && <Badge tone="coral">Note</Badge>}
+          <Badge tone={moment.status === 'active' ? 'accent' : moment.status === 'cut' ? 'alert' : 'neutral'}>{moment.treatment}</Badge>
+          {moment.hasNote && <Badge tone="alert">Note</Badge>}
           {moment.origin === 'manual' && !moment.hasNote && <Badge>Edited</Badge>}
         </div>
       </div>

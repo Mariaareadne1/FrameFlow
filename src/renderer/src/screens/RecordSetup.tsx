@@ -89,7 +89,7 @@ export function RecordSetup() {
           {phase.name === 'recording' && (
             <>
               <div className="flex items-center gap-4">
-                <span className="ff-pulse h-3.5 w-3.5 rounded-full bg-coral" />
+                <span className="ff-pulse h-3.5 w-3.5 rounded-full bg-alert" />
                 <span className="font-display text-[72px] leading-none tabular-nums">{formatTime(phase.seconds)}</span>
               </div>
               <p className="text-[14px] text-ink-2">Recording. FrameFlow's own windows stay out of the picture.</p>
@@ -129,7 +129,7 @@ export function RecordSetup() {
       ) : needsPermission ? (
         <div className="flex flex-1 items-center justify-center p-8">
           <div className="ff-rise max-w-[520px] rounded-[var(--radius-sheet)] bg-surface p-10 shadow-[var(--shadow-soft)]" data-testid="permission-guidance">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-lavender-soft text-lavender-ink">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-accent-ink">
               <ShieldCheck size={20} />
             </span>
             <h2 className="font-display mt-5 text-[34px] leading-tight">Allow screen recording</h2>
@@ -210,7 +210,7 @@ export function RecordSetup() {
           </div>
 
           <aside className="flex w-[300px] shrink-0 flex-col rounded-[var(--radius-sheet)] bg-surface p-6 shadow-[var(--shadow-soft)]">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-2">Recording</div>
+            <div className="text-[12px] font-medium text-ink-2">Recording</div>
             <div className="font-display mt-2 truncate text-[24px] leading-tight">{selectedSource?.name ?? 'Choose a source'}</div>
             <div className="mt-6 space-y-5">
               <div>
@@ -260,7 +260,7 @@ export function RecordSetup() {
                 aria-label="Start recording"
                 className="group flex h-20 w-20 items-center justify-center rounded-full bg-surface shadow-[0_0_0_1px_var(--color-line),0_10px_30px_-10px_rgba(180,96,76,0.5)] transition hover:scale-[1.03] active:scale-95 disabled:opacity-40"
               >
-                {starting ? <Spinner size={22} /> : <span className="h-11 w-11 rounded-full bg-coral transition-all group-hover:h-12 group-hover:w-12" />}
+                {starting ? <Spinner size={22} /> : <span className="h-11 w-11 rounded-full bg-alert transition-all group-hover:h-12 group-hover:w-12" />}
               </button>
               <span className="mt-3 text-[13px] font-medium">Start recording</span>
               <span className="mt-1 text-center text-[11.5px] leading-snug text-ink-3">Your cursor is captured separately so it can glide and the camera can follow your clicks.</span>

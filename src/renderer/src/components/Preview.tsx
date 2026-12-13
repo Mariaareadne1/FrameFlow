@@ -256,7 +256,7 @@ export function Preview({ project, track, className }: Props) {
           onClick={() => playback.toggle()}
         />
         {!ready && !error && <div className="ff-shimmer absolute inset-0 flex items-center justify-center text-[13px] text-ink-2">Loading video…</div>}
-        {error && <div className="absolute inset-0 flex items-center justify-center bg-surface/95 p-6 text-center text-[13px] text-coral-ink">{error}</div>}
+        {error && <div className="absolute inset-0 flex items-center justify-center bg-surface/95 p-6 text-center text-[13px] text-alert-ink">{error}</div>}
       </div>
     </div>
   )
