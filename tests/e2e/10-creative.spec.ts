@@ -88,7 +88,9 @@ test('camera feel and cursor treatments change the real exported frames', async 
   test.setTimeout(500_000)
   const { app, page, dir, library } = await launch()
   try {
-    const project = await openDemoProject(page, app, library, { camera: 'still', cursorEffect: 'natural' })
+    // The pixel thresholds below were measured on Editorial's wide padding. Graphite's tighter
+    // frame shows more video, so a sub-0.1% zoom moves enough pixels to cross 1.2 at 8.75 s.
+    const project = await openDemoProject(page, app, library, { camera: 'still', cursorEffect: 'natural', style: 'editorial' })
     await prepareShortExport(page)
     // Camera predicted by the shared engine from the saved project, at a source time.
     const track = parseCursorTrack(JSON.parse(readFileSync(project.media.cursorPath!, 'utf8')))!
