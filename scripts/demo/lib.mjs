@@ -6,8 +6,6 @@ import { join } from 'node:path'
 import { chromium } from 'playwright'
 
 export const APP = process.env.FRAMEFLOW_URL ?? 'http://localhost:5199'
-export const SITE = 'https://meadow-interactive.vercel.app'
-export const SITE_TITLE = 'Meadow'
 export const VIEWPORT = { width: 1600, height: 900 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -35,14 +33,21 @@ const POINTER = `(() => {
   if (document.documentElement) add(); else addEventListener('DOMContentLoaded', add)
 })()`
 
-export async function launch(profileDir, { pointer = true } = {}) {
+/** The site a take records, from `--site <name>` (scripts/demo/sites/<name>.mjs). Meadow by default. */
+export async function loadSite(argv = process.argv) {
+  const i = argv.indexOf('--site')
+  const name = i > 0 ? argv[i + 1] : 'meadow'
+  return (await import(`./sites/${name}.mjs`)).default
+}
+
+export async function launch(profileDir, { pointer = true, site } = {}) {
   // A fresh profile every run: Meadow keeps its sheep in storage between visits.
   rmSync(profileDir, { recursive: true, force: true })
   const context = await chromium.launchPersistentContext(profileDir, {
     headless: false,
     viewport: null,
     acceptDownloads: true,
-    args: [`--auto-select-tab-capture-source-by-title=${SITE_TITLE}`, `--window-size=${VIEWPORT.width},${VIEWPORT.height + 90}`],
+    args: [`--auto-select-tab-capture-source-by-title=${site.title}`, `--window-size=${VIEWPORT.width},${VIEWPORT.height + 90}`],
   })
   if (pointer) await context.addInitScript(POINTER)
   await fitWindow(context.pages()[0] ?? (await context.newPage()))
@@ -127,22 +132,16 @@ export async function openApp(context, prefs = {}) {
   return app
 }
 
-export async function openSite(context) {
-  const site = await context.newPage()
-  await site.goto(SITE)
-  await site.waitForFunction(() => document.title === 'Meadow')
-  await sleep(4500) // the meadow fades in
-  // Meadow hides its "Draw a sheep." heading after the first sheep; get that out of the way.
-  await drawSheep(site, 470, 300, 0.8)
-  await sleep(2500)
-  return site
+export async function openSite(context, site) {
+  const page = await context.newPage()
+  await page.goto(site.url)
+  await page.waitForFunction((t) => document.title.includes(t), site.title)
+  await site.warmUp(page)
+  return page
 }
 
-/**
- * Records a take of Meadow through FrameFlow: three sheep in three places, a pause after
- * each so the change settles. Leaves the app in the studio.
- */
-export async function recordTake(app, site, { beforeStop } = {}) {
+/** Records a take of the site through FrameFlow, then stops and waits for the studio. */
+export async function recordTake(app, page, site, { beforeStop } = {}) {
   await app.bringToFront()
   await clickEl(app, app.getByTestId('record-demo'))
   await sleep(700)
@@ -153,14 +152,9 @@ export async function recordTake(app, site, { beforeStop } = {}) {
     await app.screenshot({ path: 'test-results/record-failed.png' })
     throw err
   }
-  await site.bringToFront()
+  await page.bringToFront()
   await sleep(1200)
-  await drawSheep(site, 560, 430)
-  await sleep(2600)
-  await drawSheep(site, 1000, 300, 0.9)
-  await sleep(2600)
-  await drawSheep(site, 860, 620, 1.05)
-  await sleep(2800)
+  await site.perform(page)
   await beforeStop?.()
   await app.bringToFront()
   await sleep(500)

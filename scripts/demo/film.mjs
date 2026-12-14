@@ -1,17 +1,18 @@
 /* global indexedDB */
-// Films the demo: a real take of Meadow recorded through the web app, the studio work on it
-// (Moments, a style change, the export) and the exported file itself.
-// Usage: npm run dev:web, then node scripts/demo/film.mjs <outDir>
+// Films the demo: a real take of one of the sites in ./sites recorded through the web app, the
+// studio work on it (Moments, a style change, the export) and the exported file itself.
+// Usage: npm run dev:web, then node scripts/demo/film.mjs <outDir> [--site safescan]
 // Writes <outDir>/site/*.jpg, <outDir>/studio/*.jpg, marks.json, take.mp4, export.mp4 and stills.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { VIEWPORT, clickEl, launch, moveTo, openApp, openSite, recordTake, screencast, sleep } from './lib.mjs'
+import { VIEWPORT, clickEl, launch, loadSite, moveTo, openApp, openSite, recordTake, screencast, sleep } from './lib.mjs'
 
 const out = process.argv[2] ?? 'test-results/film'
 for (const d of ['site', 'studio']) rmSync(join(out, d), { recursive: true, force: true })
 mkdirSync(out, { recursive: true })
 
-const context = await launch(join(out, '.profile'), { pointer: true })
+const site = await loadSite()
+const context = await launch(join(out, '.profile'), { pointer: true, site })
 const marks = {}
 const mark = (name) => (marks[name] = Date.now() / 1000)
 
@@ -29,10 +30,10 @@ async function readFile(app, path) {
 
 try {
   const app = await openApp(context)
-  const site = await openSite(context)
-  const siteCast = await screencast(site, join(out, 'site'))
+  const page = await openSite(context, site)
+  const siteCast = await screencast(page, join(out, 'site'))
   let siteFilm
-  await recordTake(app, site, {
+  await recordTake(app, page, site, {
     beforeStop: async () => {
       siteFilm = await siteCast.stop()
     },

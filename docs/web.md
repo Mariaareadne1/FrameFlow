@@ -75,15 +75,19 @@ FRAMEFLOW_DIST=1 npx playwright test -c playwright.web.config.ts
 
 ## The demo film
 
-`scripts/demo/` records the landing film for real: it opens the web app, records a tab of
-Meadow through it, draws three sheep, then picks a Moment, switches to Signal and exports.
+`scripts/demo/` records the landing film for real: it opens the web app, records a tab of a
+real site through it, then picks a Moment, switches to Signal and exports. Each site is a
+module in `scripts/demo/sites/` with what to do in the take, the edit points and the still
+times. The landing film is SafeScan (`--site safescan`): a lookalike PayPal link checked as
+Dangerous, then github.com as Safe. Meadow (three drawn sheep) is the default.
 
 ```bash
 npm run dev:web
-node scripts/demo/film.mjs test-results/film       # capture (about 2 minutes)
-node scripts/demo/cfr.mjs test-results/film        # screencast frames → constant-rate clips
-node scripts/demo/cut.mjs test-results/film out    # frameflow-demo.mp4 and the 13 s frameflow.mp4
-node scripts/demo/stills.mjs test-results/film out # posters, before/after, the studio still
+node scripts/demo/film.mjs test-results/film --site safescan         # capture (about 2 minutes)
+node scripts/demo/cfr.mjs test-results/film                          # screencast frames → constant-rate clips
+node scripts/demo/studio-still.mjs test-results/film --site safescan # the studio still, playhead on a frame that reads
+node scripts/demo/cut.mjs test-results/film out --site safescan      # frameflow-demo.mp4 and the 13 s frameflow.mp4
+node scripts/demo/stills.mjs test-results/film out --site safescan   # posters, before/after, the framed studio still
 ```
 
 The pointer in the studio part of the film is drawn by the script so you can see what is

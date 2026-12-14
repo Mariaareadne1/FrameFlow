@@ -127,5 +127,5 @@ appears in the Design panel when the open project uses it.
 | ![2.x home](media/13-home-projects.png) | ![3 home](media/3/home.webp) |
 
 The 3 screenshots are of the web app with a real take of
-[Meadow](https://meadow-interactive.vercel.app) recorded through it
-(`scripts/demo/shots.mjs`).
+[SafeScan](https://safescan-ten.vercel.app/app/) recorded through it
+(`node scripts/demo/shots.mjs <dir> --site safescan`).

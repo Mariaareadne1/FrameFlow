@@ -6,12 +6,14 @@
 //  frameflow-demo-poster.webp  poster for the landing film
 //  before.webp / after.webp  the same instant as recorded and as exported (landing page)
 import { execFileSync } from 'node:child_process'
+import { loadSite } from './lib.mjs'
 import { readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import ffmpeg from 'ffmpeg-static'
 import { chromium } from 'playwright'
 
-const [dir, outDir] = process.argv.slice(2).map((p) => resolve(p))
+const [dir, outDir] = process.argv.slice(2).filter((a, i, all) => a !== '--site' && all[i - 1] !== '--site').map((p) => resolve(p))
+const { beforeAfterAt } = await loadSite()
 const run = (...args) => execFileSync(ffmpeg, ['-v', 'error', '-y', ...args])
 const webp = (q) => ['-c:v', 'libwebp', '-quality', String(q), '-compression_level', '6']
 
@@ -31,7 +33,7 @@ run('-i', join(dir, 'studio-framed.png'), '-vf', 'scale=1440:900:flags=lanczos',
 run('-i', join(outDir, 'frameflow.mp4'), '-frames:v', '1', ...webp(88), join(outDir, 'frameflow-poster.webp'))
 // The landing film fades in: its poster is the first fully visible frame.
 run('-ss', '0.5', '-i', join(outDir, 'frameflow-demo.mp4'), '-frames:v', '1', ...webp(86), join(outDir, 'frameflow-demo-poster.webp'))
-// Before and after: the same moment, 12.6 s in, while the camera sits on Moment 02.
-run('-ss', '12.6', '-i', join(dir, 'take.mp4'), '-frames:v', '1', '-vf', 'scale=1280:-2:flags=lanczos', ...webp(86), join(outDir, 'before.webp'))
-run('-ss', '12.6', '-i', join(dir, 'export.mp4'), '-frames:v', '1', '-vf', 'scale=1280:-2:flags=lanczos', ...webp(86), join(outDir, 'after.webp'))
+// Before and after: the same moment of the take, while the camera sits on a Moment.
+run('-ss', String(beforeAfterAt), '-i', join(dir, 'take.mp4'), '-frames:v', '1', '-vf', 'scale=1280:-2:flags=lanczos', ...webp(86), join(outDir, 'before.webp'))
+run('-ss', String(beforeAfterAt), '-i', join(dir, 'export.mp4'), '-frames:v', '1', '-vf', 'scale=1280:-2:flags=lanczos', ...webp(86), join(outDir, 'after.webp'))
 console.log('stills written to', outDir)

@@ -1,31 +1,20 @@
 // Edits the demo film and the portfolio cut from what film.mjs and cfr.mjs captured.
-// Usage: node scripts/demo/cut.mjs <filmDir> <outDir>
+// Usage: node scripts/demo/cut.mjs <filmDir> <outDir> [--site safescan]
 import { execFileSync } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
 import ffmpeg from 'ffmpeg-static'
+import { loadSite } from './lib.mjs'
 
-const [dir, outDir] = process.argv.slice(2)
+const [dir, outDir] = process.argv.slice(2).filter((a, i, all) => a !== '--site' && all[i - 1] !== '--site')
 mkdirSync(outDir, { recursive: true })
 const SRC = { site: join(dir, 'site.mp4'), studio: join(dir, 'studio.mp4'), export: join(dir, 'export.mp4') }
 
-/** Segments: [source, from, to, speed]. Times are seconds in that source. */
-const FILM = [
-  ['site', 7.6, 17.4, 2], // recording a tab of Meadow: the sheep are drawn, nothing points at them
-  ['studio', 0.3, 3.8, 1], // the studio opens with a Moment for each change
-  ['studio', 9.8, 12.8, 1], // a Moment plays: the camera moves to the new sheep
-  ['studio', 13.6, 16.05, 1.6], // open Design
-  ['studio', 16.35, 21.0, 1.4], // → Signal
-  ['studio', 21.6, 27.6, 1.6], // Export
-  ['studio', 72.7, 74.3, 1], // done
-  ['export', 10.8, 16.8, 1], // the exported film
-]
-const PORTFOLIO = [
-  ['export', 10.8, 16.3, 1],
-  ['studio', 0.3, 3.3, 1],
-  ['studio', 9.8, 12.3, 1],
-  ['studio', 18.2, 21.0, 1.2],
-]
+// Segments come from the site module: { film, portfolio }, each a list of
+// [source, from, to, speed], times in seconds in that source.
+const { cut } = await loadSite()
+const FILM = cut.film
+const PORTFOLIO = cut.portfolio
 
 function render(segments, { width, height, out, fade = 0.4 }) {
   const inputs = [...new Set(segments.map((s) => s[0]))]

@@ -3,11 +3,12 @@
 // Usage: npm run dev:web, then node scripts/demo/shots.mjs <outDir>
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { launch, openApp, openSite, recordTake, sleep } from './lib.mjs'
+import { launch, loadSite, openApp, openSite, recordTake, sleep } from './lib.mjs'
 
 const out = process.argv[2] ?? 'test-results/shots'
 mkdirSync(out, { recursive: true })
-const context = await launch(join(out, '.profile'), { pointer: false })
+const site = await loadSite()
+const context = await launch(join(out, '.profile'), { pointer: false, site })
 try {
   const app = await openApp(context)
   await app.screenshot({ path: join(out, '01-home-empty.png') })
@@ -15,8 +16,8 @@ try {
   await sleep(500)
   await app.screenshot({ path: join(out, '02-record.png') })
   await app.getByRole('button', { name: 'Projects' }).click()
-  const site = await openSite(context)
-  await recordTake(app, site)
+  const page = await openSite(context, site)
+  await recordTake(app, page, site)
   await sleep(2500)
   await app.screenshot({ path: join(out, '03-studio-moments.png') })
   const info = await app.evaluate(async () => {
