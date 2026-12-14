@@ -83,13 +83,13 @@ export function RecordSetup() {
           {phase.name === 'countdown' && (
             <>
               <div className="font-display text-[160px] leading-none text-ink tabular-nums">{phase.remaining}</div>
-              <p className="text-[15px] text-ink-2">Get ready — recording starts in a moment.</p>
+              <p className="text-[16px] text-ink-2">Get ready — recording starts in a moment.</p>
             </>
           )}
           {phase.name === 'recording' && (
             <>
               <div className="flex items-center gap-4">
-                <span className="ff-pulse h-3.5 w-3.5 rounded-full bg-coral" />
+                <span className="ff-pulse h-3.5 w-3.5 rounded-full bg-alert" />
                 <span className="font-display text-[72px] leading-none tabular-nums">{formatTime(phase.seconds)}</span>
               </div>
               <p className="text-[14px] text-ink-2">Recording. FrameFlow's own windows stay out of the picture.</p>
@@ -129,15 +129,15 @@ export function RecordSetup() {
       ) : needsPermission ? (
         <div className="flex flex-1 items-center justify-center p-8">
           <div className="ff-rise max-w-[520px] rounded-[var(--radius-sheet)] bg-surface p-10 shadow-[var(--shadow-soft)]" data-testid="permission-guidance">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-lavender-soft text-lavender-ink">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-accent-ink">
               <ShieldCheck size={20} />
             </span>
             <h2 className="font-display mt-5 text-[34px] leading-tight">Allow screen recording</h2>
-            <p className="mt-3 text-[13.5px] leading-relaxed text-ink-2">
+            <p className="mt-3 text-[14px] leading-relaxed text-ink-2">
               macOS asks for your permission before any app can see the screen. Open{' '}
               <span className="text-ink">System Settings › Privacy &amp; Security › Screen &amp; System Audio Recording</span>, switch on FrameFlow, then come back.
             </p>
-            <p className="mt-2 text-[12.5px] text-ink-3">macOS may ask you to reopen FrameFlow afterwards. Nothing you record ever leaves this Mac.</p>
+            <p className="mt-2 text-[13px] text-ink-3">macOS may ask you to reopen FrameFlow afterwards. Nothing you record ever leaves this Mac.</p>
             <div className="mt-7 flex gap-2">
               <Button variant="primary" onClick={() => void window.frameflow.capture.openPermissionSettings()}>Open System Settings</Button>
               <Button onClick={() => void refresh()}>
@@ -210,11 +210,11 @@ export function RecordSetup() {
           </div>
 
           <aside className="flex w-[300px] shrink-0 flex-col rounded-[var(--radius-sheet)] bg-surface p-6 shadow-[var(--shadow-soft)]">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-2">Recording</div>
+            <div className="text-[12px] font-medium text-ink-2">Recording</div>
             <div className="font-display mt-2 truncate text-[24px] leading-tight">{selectedSource?.name ?? 'Choose a source'}</div>
             <div className="mt-6 space-y-5">
               <div>
-                <div className="mb-2 text-[12.5px] text-ink">Sound</div>
+                <div className="mb-2 text-[13px] text-ink">Sound</div>
                 <div className="grid grid-cols-2 gap-2" role="group" aria-label="Sound">
                   {(
                     [
@@ -234,7 +234,7 @@ export function RecordSetup() {
                         className={clsx('rounded-[12px] p-3 text-left transition', on ? 'bg-ink text-paper' : 'bg-sunk text-ink hover:bg-sunk-2')}
                       >
                         {o.icon}
-                        <div className="mt-2 text-[12.5px] font-medium">{o.label}</div>
+                        <div className="mt-2 text-[13px] font-medium">{o.label}</div>
                         <div className={clsx('text-[11px]', on ? 'text-paper/70' : 'text-ink-2')}>{on ? 'On' : o.hint}</div>
                       </button>
                     )
@@ -242,7 +242,7 @@ export function RecordSetup() {
                 </div>
               </div>
               <div>
-                <div className="mb-2 text-[12.5px] text-ink">Countdown</div>
+                <div className="mb-2 text-[13px] text-ink">Countdown</div>
                 <Segmented
                   label="Countdown"
                   value={String(prefs.countdown)}
@@ -260,10 +260,10 @@ export function RecordSetup() {
                 aria-label="Start recording"
                 className="group flex h-20 w-20 items-center justify-center rounded-full bg-surface shadow-[0_0_0_1px_var(--color-line),0_10px_30px_-10px_rgba(180,96,76,0.5)] transition hover:scale-[1.03] active:scale-95 disabled:opacity-40"
               >
-                {starting ? <Spinner size={22} /> : <span className="h-11 w-11 rounded-full bg-coral transition-all group-hover:h-12 group-hover:w-12" />}
+                {starting ? <Spinner size={22} /> : <span className="h-11 w-11 rounded-full bg-alert transition-all group-hover:h-12 group-hover:w-12" />}
               </button>
               <span className="mt-3 text-[13px] font-medium">Start recording</span>
-              <span className="mt-1 text-center text-[11.5px] leading-snug text-ink-3">Your cursor is captured separately so it can glide and the camera can follow your clicks.</span>
+              <span className="mt-1 text-center text-[12px] leading-snug text-ink-3">Your cursor is captured separately so it can glide and the camera can follow your clicks.</span>
             </div>
           </aside>
         </div>

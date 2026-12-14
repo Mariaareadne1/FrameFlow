@@ -1,0 +1,121 @@
+/* FrameFlow landing page. Same tokens as the app: graphite neutrals, one signal orange. */
+:root {
+  --paper: #f5f6f7;
+  --surface: #ffffff;
+  --sunk: #eceef0;
+  --ink: #141619;
+  --ink-2: #4b5159;
+  --ink-3: #6a7179;
+  --line: rgba(20, 22, 25, 0.1);
+  --accent: #e5471b;
+  --accent-fill: #d23e12; /* white text on it reaches 4.7:1 */
+  --accent-ink: #b5360c;
+  --sans: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --page: min(1200px, calc(100vw - 64px));
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+img, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p { margin: 0; }
+
+.bar, main, .foot { width: var(--page); margin-inline: auto; }
+
+/* ---- Header ---- */
+.bar { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.mark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 500; font-size: 16px; }
+.links { display: flex; align-items: center; gap: 24px; font-size: 14px; }
+.links > a:not(.btn) { text-decoration: none; color: var(--ink-2); transition: color 0.15s var(--ease); }
+.links > a:not(.btn):hover { color: var(--ink); }
+
+/* ---- Buttons ---- */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  border-radius: 8px; background: var(--accent-fill); color: #fff;
+  font-weight: 500; text-decoration: none;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease);
+}
+.btn:hover { background: var(--accent-ink); }
+.btn:active { transform: scale(0.98); }
+.btn:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
+.btn-lg { height: 52px; padding: 0 22px; font-size: 16px; }
+.rec { width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+
+/* ---- Hero ---- */
+.hero { padding: 56px 0 40px; animation: rise 0.6s var(--ease) both; }
+h1 { max-width: 20ch; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; font-weight: 500; letter-spacing: -0.025em; }
+.lede { max-width: 56ch; margin-top: 20px; font-size: 18px; color: var(--ink-2); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 32px; }
+.aside { font-size: 14px; color: var(--ink-3); }
+
+/* ---- Film: the one rich thing on the page, inside viewfinder marks ---- */
+.film { margin: 0; }
+.viewfinder { position: relative; padding: 16px; }
+.viewfinder video { width: 100%; border-radius: 12px; background: #d9dce0; box-shadow: 0 1px 2px rgba(20, 22, 25, 0.06), 0 16px 48px rgba(20, 22, 25, 0.12); }
+.viewfinder {
+  --c: var(--ink-3);
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 20px 1.5px,
+    linear-gradient(var(--c), var(--c)) top left / 1.5px 20px,
+    linear-gradient(var(--c), var(--c)) top right / 20px 1.5px,
+    linear-gradient(var(--c), var(--c)) top right / 1.5px 20px,
+    linear-gradient(var(--c), var(--c)) bottom left / 20px 1.5px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1.5px 20px,
+    linear-gradient(var(--c), var(--c)) bottom right / 20px 1.5px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1.5px 20px;
+  background-repeat: no-repeat;
+}
+.film > figcaption { display: flex; gap: 12px; align-items: baseline; padding: 8px 16px 0; font-size: 14px; color: var(--ink-2); }
+.tc { font-family: var(--mono); font-size: 13px; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+
+/* ---- Sections ---- */
+section + section, .film + section { margin-top: 112px; }
+h2 { font-size: 28px; line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; }
+h3 { font-size: 16px; font-weight: 500; }
+
+.steps ol { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.steps li { border-top: 1px solid var(--line); padding-top: 20px; }
+.steps .n { display: block; font-family: var(--mono); font-size: 13px; color: var(--accent-ink); margin-bottom: 12px; }
+.steps p { margin-top: 6px; color: var(--ink-2); font-size: 15px; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.pair figure { margin: 0; }
+.pair img { border-radius: 8px; outline: 1px solid var(--line); }
+.pair figcaption { display: flex; gap: 12px; align-items: baseline; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+
+.limits .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 32px; }
+.limits .cols > div { border-top: 1px solid var(--line); padding-top: 20px; }
+.limits p { margin-top: 8px; color: var(--ink-2); font-size: 15px; max-width: 60ch; }
+.limits .btn { margin-top: 40px; }
+
+.foot { display: flex; justify-content: space-between; margin-top: 112px; padding: 24px 0 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-3); }
+.foot a { text-decoration: none; }
+.foot a:hover { color: var(--ink); }
+
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 860px) {
+  :root { --page: calc(100vw - 40px); }
+  .hero { padding: 40px 0 32px; }
+  .lede { font-size: 16px; }
+  .viewfinder { padding: 10px; }
+  .steps ol, .pair, .limits .cols { grid-template-columns: 1fr; gap: 24px; }
+  section + section, .film + section { margin-top: 72px; }
+  .links > a:not(.btn) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
+  .btn { transition: none; }
+}

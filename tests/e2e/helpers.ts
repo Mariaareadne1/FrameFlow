@@ -39,7 +39,7 @@ export async function launch(opts: { synthetic?: boolean; env?: Record<string, s
   })
   await page.waitForLoadState('domcontentloaded')
   // No countdown in tests; keep other defaults.
-  await page.evaluate(() => localStorage.setItem('frameflow.prefs.v2', JSON.stringify({ style: 'editorial', camera: 'calm', cursor: 'halo', countdown: 0, microphone: false })))
+  await page.evaluate(() => localStorage.setItem('frameflow.prefs.v3', JSON.stringify({ style: 'graphite', camera: 'calm', cursor: 'halo', countdown: 0, microphone: false })))
   await page.reload()
   return { app, page, dir, library }
 }

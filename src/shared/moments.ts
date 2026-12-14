@@ -65,7 +65,7 @@ export function momentViews(zooms: readonly ZoomEvent[], clicks: readonly ClickE
       let focusTime = Math.min(z.end, z.start + ramp)
       if (span && (focusTime < span.from || focusTime > span.to)) focusTime = Math.min(span.to, Math.max(span.from, focusTime))
       const click = clicks.find((c) => c.button === 'left' && c.t >= z.start && c.t <= z.end)
-      const subtitle = click ? `Click at ${formatClock(sourceToOutput(segments, click.t))}` : `Focus at ${formatClock(sourceToOutput(segments, focusTime))}`
+      const subtitle = click ? `${click.kind === 'change' ? 'Change' : 'Click'} at ${formatClock(sourceToOutput(segments, click.t))}` : `Focus at ${formatClock(sourceToOutput(segments, focusTime))}`
       const status: MomentView['status'] = !span ? 'cut' : z.disabled ? 'disabled' : 'active'
       const treatment = status === 'cut' ? 'Removed by a cut' : status === 'disabled' ? 'Camera off' : `${z.scale.toFixed(1)}× · ${z.focus.mode === 'cursor' ? 'Follows cursor' : 'Fixed framing'}`
       return {

@@ -38,12 +38,12 @@ test('5-minute recording: opens quickly, edits stay responsive, export streams w
     const openMs = Date.now() - t0
 
     await page.getByTestId('dock-design').click()
-    await page.getByTestId('style-midnight').waitFor()
+    await page.getByTestId('style-night').waitFor()
     // Responsiveness: time 20 style edits (each rebuilds the scene and redraws the preview).
     const editMs = await page.evaluate(async () => {
       const start = performance.now()
       for (let i = 0; i < 20; i++) {
-        const btn = document.querySelector(i % 2 ? '[data-testid="style-midnight"]' : '[data-testid="style-editorial"]') as HTMLButtonElement
+        const btn = document.querySelector(i % 2 ? '[data-testid="style-night"]' : '[data-testid="style-graphite"]') as HTMLButtonElement
         btn.click()
         await new Promise((r) => requestAnimationFrame(() => r(null)))
       }

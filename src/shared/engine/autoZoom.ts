@@ -305,7 +305,8 @@ export function generateAutoZooms(track: CursorTrack | null, duration: number, f
       // A merged cluster may be too wide for the target scale; back off so it still fits.
       const span = Math.max(d.spanX, d.spanY, 1e-6)
       const scale = clamp(Math.min(maxScale, VIEWPORT_FILL / span), Math.min(1.25, maxScale), maxScale)
-      const focusFollows = params.focusMode === 'cursor' || span * scale > VIEWPORT_FILL
+      // Without pointer samples (activity tracks) there is nothing to follow: frame the change.
+      const focusFollows = track.samples.length > 0 && (params.focusMode === 'cursor' || span * scale > VIEWPORT_FILL)
       return {
         id: `auto-${i}-${Math.round(d.start * 1000)}`,
         start: round3(d.start),

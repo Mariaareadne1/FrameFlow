@@ -8,14 +8,15 @@ import type { Project } from '../../src/shared/project'
 import { ARTIFACTS, exportVia, launch, openDemoProject, openPanel, savedProject } from './helpers'
 import { frameAt, meanLuma, pixel, savePng, type RgbFrame } from '../support/media'
 
-const isCoral = ([r, g, b]: [number, number, number]) => r > 170 && g > 95 && g < 150 && b > 75 && b < 135 && r - b > 60
+// The arrow is the signal orange, #E5471B (H.264 shifts it a little).
+const isArrow = ([r, g, b]: [number, number, number]) => r > 180 && g > 40 && g < 115 && b < 80 && r - b > 120
 
-function coralNear(f: RgbFrame, x: number, y: number, radius: number): number {
+function arrowNear(f: RgbFrame, x: number, y: number, radius: number): number {
   let n = 0
   for (let yy = Math.round(y - radius); yy <= y + radius; yy++) {
     for (let xx = Math.round(x - radius); xx <= x + radius; xx++) {
       if (xx < 0 || yy < 0 || xx >= f.width || yy >= f.height) continue
-      if (isCoral(pixel(f, xx, yy))) n++
+      if (isArrow(pixel(f, xx, yy))) n++
     }
   }
   return n
@@ -64,7 +65,7 @@ test('captions and arrows render into the export, follow the camera, and persist
     expect(capLuma(noted, mid)).toBeLessThan(90)
     expect(Math.abs(capLuma(noted, Math.max(0.2, zn.start - 0.5)) - capLuma(plain, Math.max(0.2, zn.start - 0.5)))).toBeLessThan(3)
 
-    // Arrow: coral pixels near the tip predicted by the shared camera engine (it zooms with the footage).
+    // Arrow: orange pixels near the tip predicted by the shared camera engine (it zooms with the footage).
     const track = parseCursorTrack(JSON.parse(readFileSync(p.media.cursorPath!, 'utf8')))!
     const cam = cameraAt(effectiveZooms(p.zooms), buildCameraPath(track.samples, 30, cameraSmoothTime(p.camera.followSmoothing), p.camera.deadzone), mid, p.camera.minHandoff)
     expect(cam.scale).toBeGreaterThan(1.3)
@@ -72,8 +73,8 @@ test('captions and arrows render into the export, follow the camera, and persist
     const tx = v.x + tip.x * v.w
     const ty = v.y + tip.y * v.h
     const notedFrame = frameAt(noted, mid, size.width, size.height)
-    expect(coralNear(notedFrame, tx, ty, 26)).toBeGreaterThan(20)
-    expect(coralNear(frameAt(plain, mid, size.width, size.height), tx, ty, 26)).toBe(0)
+    expect(arrowNear(notedFrame, tx, ty, 26)).toBeGreaterThan(20)
+    expect(arrowNear(frameAt(plain, mid, size.width, size.height), tx, ty, 26)).toBe(0)
     savePng(noted, mid, join(ARTIFACTS, 'annotations-export.png'), 960)
 
     // Reopen: the note survives; a Moment with camera off still shows its caption.

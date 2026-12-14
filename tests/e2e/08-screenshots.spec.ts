@@ -77,7 +77,7 @@ test('product screenshots', async () => {
     await page.getByTestId('import-video').click()
     await expect(page.getByTestId('studio')).toBeVisible()
     await page.getByTestId('dock-design').click()
-    await page.getByTestId('style-midnight').click()
+    await page.getByTestId('style-night').click()
     await page.waitForTimeout(1200)
     await page.getByTestId('go-home').click()
     await page.waitForTimeout(800)

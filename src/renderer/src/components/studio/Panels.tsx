@@ -32,8 +32,8 @@ function PanelHeader({ title, subtitle }: { title: string; subtitle: string }) {
   return (
     <div className="flex items-start justify-between px-5 pb-1 pt-5">
       <div>
-        <h2 className="font-display text-[30px] leading-none">{title}</h2>
-        <p className="mt-1.5 text-[12.5px] text-ink-2">{subtitle}</p>
+        <h2 className="font-display text-[20px] leading-7">{title}</h2>
+        <p className="mt-1.5 text-[13px] text-ink-2">{subtitle}</p>
       </div>
       <IconButton
         label="Close panel"
@@ -50,7 +50,7 @@ function PanelHeader({ title, subtitle }: { title: string; subtitle: string }) {
 
 function Notice({ children }: { children: ReactNode }) {
   return (
-    <div className="mx-5 mt-3 flex gap-2.5 rounded-[12px] bg-lavender-soft/70 p-3.5 text-[12px] leading-relaxed text-[#4c3f72]" data-testid="panel-notice">
+    <div className="mx-5 mt-3 flex gap-2.5 rounded-[12px] bg-sunk p-3.5 text-[13px] leading-relaxed text-ink-2" data-testid="panel-notice">
       <Info size={15} className="mt-0.5 shrink-0" />
       <div>{children}</div>
     </div>
@@ -76,6 +76,9 @@ export function DesignPanel({ project }: { project: Project }) {
   const setFrame = (patch: Partial<Project['frame']>, key: string) => apply((p) => customizeLook(p, { frame: { ...p.frame, ...patch } }), key)
   const isLegacy = project.style === 'clean' || project.style === 'minimal' || project.style === 'colorful'
 
+  // Backdrops from 2.x stay usable in old projects, but are not offered for new ones.
+  const currentPreset = project.background.kind === 'preset' ? project.background.presetId : null
+  const olderInUse = CLASSIC_BACKGROUNDS.some((p) => p.id === currentPreset)
   const swatch = (p: BackgroundPreset) => {
     const active = project.background.kind === 'preset' && project.background.presetId === p.id
     return (
@@ -87,7 +90,7 @@ export function DesignPanel({ project }: { project: Project }) {
         title={p.name}
         data-testid={`bg-${p.id}`}
         onClick={() => setBackground({ kind: 'preset', presetId: p.id })}
-        className={clsx('relative aspect-square rounded-[10px] shadow-[inset_0_0_0_1px_rgba(37,38,43,0.08)] transition', active ? 'ring-2 ring-ink ring-offset-2 ring-offset-surface' : 'hover:scale-[1.04]')}
+        className={clsx('relative aspect-square rounded-[8px] shadow-[inset_0_0_0_1px_rgba(20,22,25,0.08)] transition-shadow', active ? 'ring-2 ring-ink ring-offset-2 ring-offset-surface' : 'hover:scale-[1.04]')}
         style={{ background: backgroundCss(p) }}
       >
         {active && <Check size={13} strokeWidth={3} className="absolute inset-0 m-auto text-ink mix-blend-difference" />}
@@ -110,12 +113,12 @@ export function DesignPanel({ project }: { project: Project }) {
                   aria-checked={active}
                   data-testid={`style-${style.id}`}
                   onClick={() => apply((p) => applyStyle(p, style.id))}
-                  className={clsx('group overflow-hidden rounded-[12px] bg-surface text-left transition', active ? 'shadow-[0_0_0_2px_var(--color-ink)]' : 'shadow-[0_0_0_1px_var(--color-line)] hover:shadow-[0_0_0_1px_var(--color-ink-3)]')}
+                  className={clsx('group overflow-hidden rounded-[12px] bg-surface text-left transition-shadow', active ? 'shadow-[0_0_0_2px_var(--color-ink)]' : 'shadow-[0_0_0_1px_var(--color-line)] hover:shadow-[0_0_0_1px_var(--color-ink-3)]')}
                 >
                   <LiveFrame project={v} track={track} width={136} className="block w-full" testId={`style-preview-${style.id}`} />
                   <div className="px-2.5 py-2">
-                    <div className="font-display text-[17px] leading-5">{style.name}</div>
-                    <div className="truncate text-[11px] text-ink-2">{style.description}</div>
+                    <div className="text-[14px] font-medium leading-5">{style.name}</div>
+                    <div className="truncate text-[12px] text-ink-2">{style.description}</div>
                   </div>
                 </button>
               )
@@ -129,10 +132,14 @@ export function DesignPanel({ project }: { project: Project }) {
           <div className="grid grid-cols-5 gap-2" role="radiogroup" aria-label="Signature backdrops">
             {SIGNATURE_BACKGROUNDS.map(swatch)}
           </div>
-          <div className="text-[11px] font-medium text-ink-3">Classic gradients</div>
-          <div className="grid grid-cols-8 gap-1.5" role="radiogroup" aria-label="Classic backdrops">
-            {CLASSIC_BACKGROUNDS.map(swatch)}
-          </div>
+          {olderInUse && (
+            <>
+              <div className="text-[12px] text-ink-3">From an older version</div>
+              <div className="grid grid-cols-8 gap-1.5" role="radiogroup" aria-label="Classic backdrops">
+                {CLASSIC_BACKGROUNDS.filter((p) => p.id === currentPreset).map(swatch)}
+              </div>
+            </>
+          )}
           <div className="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Solid colour">
             {SOLID_COLORS.map((c) => {
               const active = project.background.kind === 'solid' && project.background.color.toLowerCase() === c.toLowerCase()
@@ -143,17 +150,17 @@ export function DesignPanel({ project }: { project: Project }) {
                   aria-checked={active}
                   aria-label={`Solid ${c}`}
                   onClick={() => setBackground({ kind: 'solid', color: c })}
-                  className={clsx('h-6 w-6 rounded-full shadow-[inset_0_0_0_1px_rgba(37,38,43,0.12)] transition', active ? 'ring-2 ring-ink ring-offset-2 ring-offset-surface' : 'hover:scale-110')}
+                  className={clsx('h-6 w-6 rounded-[6px] shadow-[inset_0_0_0_1px_rgba(20,22,25,0.12)] transition-shadow', active ? 'ring-2 ring-ink ring-offset-2 ring-offset-surface' : 'hover:scale-110')}
                   style={{ background: c }}
                 />
               )
             })}
-            <label className="relative h-6 w-6 cursor-pointer overflow-hidden rounded-full" title="Custom colour" style={{ background: 'conic-gradient(#e7a99a, #f3d48b, #a8d5b0, #8db2ec, #aa9acf, #e7a99a)' }}>
+            <label className="relative h-6 w-6 cursor-pointer overflow-hidden rounded-[6px] ring-1 ring-line" title="Custom colour" style={{ background: 'conic-gradient(#E5471B, #F2C14E, #7CC49A, #9AA3AD, #E5471B, #E5471B)' }}>
               <input
                 type="color"
                 aria-label="Custom colour"
                 className="absolute inset-0 cursor-pointer opacity-0"
-                value={project.background.kind === 'solid' ? project.background.color : '#f7f5f0'}
+                value={project.background.kind === 'solid' ? project.background.color : '#F5F6F7'}
                 onChange={(e) => setBackground({ kind: 'solid', color: e.target.value }, 'bg-custom')}
               />
             </label>
@@ -199,7 +206,7 @@ const FEELS: ReadonlyArray<{ id: CameraFeel; name: string; description: string; 
     art: (
       <>
         <rect x="8" y="8" width="64" height="40" rx="5" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.5" />
-        <path d="M18 40 C 30 40, 34 18, 56 18" fill="none" stroke="#AA9ACF" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="1 4" />
+        <path d="M18 40 C 30 40, 34 18, 56 18" fill="none" stroke="#E5471B" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="1 4" />
         <rect x="42" y="10" width="26" height="17" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
       </>
     ),
@@ -212,7 +219,7 @@ const FEELS: ReadonlyArray<{ id: CameraFeel; name: string; description: string; 
       <>
         <rect x="8" y="8" width="64" height="40" rx="5" fill="none" stroke="currentColor" strokeOpacity=".35" strokeWidth="1.5" />
         <rect x="30" y="19" width="20" height="13" rx="3" fill="none" stroke="currentColor" strokeWidth="2" />
-        <circle cx="40" cy="25.5" r="2.5" fill="#E7A99A" />
+        <circle cx="40" cy="25.5" r="2.5" fill="#E5471B" />
       </>
     ),
   },
@@ -251,8 +258,8 @@ export function CameraPanel({ project }: { project: Project }) {
                   )}
                 >
                   <svg viewBox="0 0 80 56" className="h-12 w-full">{f.art}</svg>
-                  <div className="font-display mt-1 text-[18px] leading-5">{f.name}</div>
-                  <div className={clsx('text-[11px]', active ? 'text-paper/70' : 'text-ink-2')}>{f.description}</div>
+                  <div className="mt-1 text-[14px] font-medium leading-5">{f.name}</div>
+                  <div className={clsx('text-[12px]', active ? 'text-paper/70' : 'text-ink-2')}>{f.description}</div>
                 </button>
               )
             })}
@@ -283,7 +290,7 @@ export function CameraPanel({ project }: { project: Project }) {
 const ARROW = 'M0 0 L0 23.5 L5.6 18.2 L9.4 27.2 L13.4 25.5 L9.7 16.7 L17.2 16.7 Z'
 
 function Pointer({ x, y }: { x: number; y: number }) {
-  return <path d={ARROW} transform={`translate(${x} ${y}) scale(0.62)`} fill="#fff" stroke="#25262B" strokeWidth="1.6" strokeLinejoin="round" />
+  return <path d={ARROW} transform={`translate(${x} ${y}) scale(0.62)`} fill="#fff" stroke="#141619" strokeWidth="1.6" strokeLinejoin="round" />
 }
 
 const TREATMENTS: ReadonlyArray<{ id: CursorEffect; name: string; description: string; art: ReactNode }> = [
@@ -294,7 +301,7 @@ const TREATMENTS: ReadonlyArray<{ id: CursorEffect; name: string; description: s
     description: 'A soft ring of light',
     art: (
       <>
-        <circle cx="38" cy="18" r="13" fill="#AA9ACF" fillOpacity=".35" />
+        <circle cx="38" cy="18" r="13" fill="#E5471B" fillOpacity=".35" />
         <circle cx="38" cy="18" r="10" fill="none" stroke="#fff" strokeWidth="1.5" />
         <Pointer x={38} y={18} />
       </>
@@ -308,8 +315,8 @@ const TREATMENTS: ReadonlyArray<{ id: CursorEffect; name: string; description: s
       <>
         <defs>
           <radialGradient id="ff-spot" cx="0.47" cy="0.5" r="0.6">
-            <stop offset="0.35" stopColor="#25262B" stopOpacity="0" />
-            <stop offset="1" stopColor="#25262B" stopOpacity=".35" />
+            <stop offset="0.35" stopColor="#141619" stopOpacity="0" />
+            <stop offset="1" stopColor="#141619" stopOpacity=".35" />
           </radialGradient>
         </defs>
         <rect x="4" y="2" width="72" height="52" rx="6" fill="url(#ff-spot)" />
@@ -323,8 +330,8 @@ const TREATMENTS: ReadonlyArray<{ id: CursorEffect; name: string; description: s
     description: 'A ripple on each click',
     art: (
       <>
-        <circle cx="36" cy="22" r="16" fill="none" stroke="#AA9ACF" strokeOpacity=".45" strokeWidth="1.5" />
-        <circle cx="36" cy="22" r="9" fill="#8db2ec" fillOpacity=".25" stroke="#fff" strokeWidth="1.5" />
+        <circle cx="36" cy="22" r="16" fill="none" stroke="#E5471B" strokeOpacity=".45" strokeWidth="1.5" />
+        <circle cx="36" cy="22" r="9" fill="#9AA3AD" fillOpacity=".25" stroke="#fff" strokeWidth="1.5" />
         <Pointer x={36} y={22} />
       </>
     ),
@@ -343,7 +350,9 @@ export function CursorPanel({ project }: { project: Project }) {
       <PanelHeader title="Cursor" subtitle="A recognisable pointer, rendered into the video." />
       {!available ? (
         <Notice>
-          The cursor in this video is part of its pixels, so FrameFlow can’t restyle it — and won’t draw a second one on top. Record with FrameFlow to get a smooth, styled cursor.
+          {track?.source === 'activity'
+            ? 'Browsers don’t tell a web page where your pointer is, so this take has no pointer data to restyle. A tab recording shows no pointer at all; a window or screen recording keeps your own pointer as it was. For a styled cursor, record with the macOS app.'
+            : 'The cursor in this video is part of its pixels, so FrameFlow can’t restyle it, and won’t draw a second one on top. Record with FrameFlow to get a smooth, styled cursor.'}
         </Notice>
       ) : (
         <div className="min-h-0 flex-1 overflow-y-auto">
@@ -363,8 +372,8 @@ export function CursorPanel({ project }: { project: Project }) {
                     <svg viewBox="0 0 80 56" className={clsx('h-12 w-full rounded-md', active ? 'bg-paper/95' : 'bg-surface')}>
                       {t.art}
                     </svg>
-                    <div className="font-display mt-1.5 text-[18px] leading-5">{t.name}</div>
-                    <div className={clsx('text-[11px]', active ? 'text-paper/70' : 'text-ink-2')}>{t.description}</div>
+                    <div className="mt-2 text-[14px] font-medium leading-5">{t.name}</div>
+                    <div className={clsx('text-[12px]', active ? 'text-paper/70' : 'text-ink-2')}>{t.description}</div>
                   </button>
                 )
               })}

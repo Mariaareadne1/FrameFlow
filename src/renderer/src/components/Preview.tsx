@@ -213,7 +213,7 @@ export function Preview({ project, track, className }: Props) {
     }
   }, [draw, project.media.duration])
 
-  // Captions use the bundled Inter; repaint once it is ready.
+  // Captions use the bundled Geist; repaint once it is ready.
   useEffect(() => {
     void ensureNoteFont().then(() => {
       if (!usePlayhead.getState().playing) draw(usePlayhead.getState().time)
@@ -225,8 +225,9 @@ export function Preview({ project, track, className }: Props) {
     soundRef.current?.update(project.sound, (p) => window.frameflow.media.url(p))
   }, [project.sound, project.media.path])
 
-  // Redraw on any visual change while paused.
-  useEffect(() => {
+  // Redraw on any visual change while paused. A layout effect: resizing the canvas clears it,
+  // and a plain effect would let one blank frame paint while a panel slides open.
+  useLayoutEffect(() => {
     if (!usePlayhead.getState().playing) draw(usePlayhead.getState().time)
   }, [scene, pixelSize, ready, draw])
 
@@ -246,7 +247,7 @@ export function Preview({ project, track, className }: Props) {
 
   return (
     <div ref={containerRef} className={`relative flex min-h-0 min-w-0 items-center justify-center ${className ?? ''}`}>
-      <div className="relative overflow-hidden rounded-[14px] shadow-[var(--shadow-canvas)] ring-1 ring-[rgba(37,38,43,0.06)] transition-[width,height] duration-200" style={{ width: box.width, height: box.height }}>
+      <div className="relative overflow-hidden rounded-[8px] shadow-[var(--shadow-canvas)] ring-1 ring-[rgba(20,22,25,0.06)]" style={{ width: box.width, height: box.height }}>
         <canvas
           ref={canvasRef}
           data-testid="preview-canvas"
@@ -256,7 +257,7 @@ export function Preview({ project, track, className }: Props) {
           onClick={() => playback.toggle()}
         />
         {!ready && !error && <div className="ff-shimmer absolute inset-0 flex items-center justify-center text-[13px] text-ink-2">Loading video…</div>}
-        {error && <div className="absolute inset-0 flex items-center justify-center bg-surface/95 p-6 text-center text-[13px] text-coral-ink">{error}</div>}
+        {error && <div className="absolute inset-0 flex items-center justify-center bg-surface/95 p-6 text-center text-[13px] text-alert-ink">{error}</div>}
       </div>
     </div>
   )

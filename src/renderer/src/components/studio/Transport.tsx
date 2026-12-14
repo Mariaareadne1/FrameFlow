@@ -47,7 +47,7 @@ export function Transport({ project }: { project: Project }) {
         aria-label={playing ? 'Pause' : 'Play'}
         data-testid="play-toggle"
         onClick={() => playback.toggle()}
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-paper shadow-[0_4px_14px_-4px_rgba(37,38,43,0.5)] transition hover:scale-[1.04] active:scale-95"
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-[background-color,transform] hover:bg-[#2A2D31] active:scale-95"
       >
         {playing ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" className="ml-0.5" />}
       </button>
@@ -74,12 +74,12 @@ export function Transport({ project }: { project: Project }) {
           <span
             key={m.id}
             title={m.title}
-            className={m.status === 'disabled' ? 'absolute top-[22px] h-1 rounded-full bg-ink-3/50' : 'absolute top-[22px] h-1 rounded-full bg-lavender'}
+            className={m.status === 'disabled' ? 'absolute top-[22px] h-1 rounded-full bg-ink-3/50' : 'absolute top-[22px] h-1 rounded-full bg-accent'}
             style={{ left: `${(m.outStart / Math.max(total, 1e-6)) * 100}%`, width: `${Math.max(0.6, ((m.outEnd - m.outStart) / Math.max(total, 1e-6)) * 100)}%` }}
           />
         ))}
         <div
-          className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-surface shadow-[0_0_0_1.5px_var(--color-ink),0_2px_6px_rgba(37,38,43,0.25)] transition-transform group-active:scale-110"
+          className="absolute top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-surface shadow-[0_0_0_1.5px_var(--color-ink),0_1px_2px_rgba(20,22,25,0.2)] transition-transform group-active:scale-110"
           style={{ left: `${total > 0 ? (out / total) * 100 : 0}%` }}
         />
       </div>

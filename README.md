@@ -1,15 +1,32 @@
 # FrameFlow
 
-**Make something worth showing.** FrameFlow is a calm, editorial studio for turning screen
-recordings into beautiful product demos. It runs on macOS.
+FrameFlow turns a screen recording into a product film. It frames your recording on a
+backdrop and moves the camera to each thing you did, then exports an MP4. It runs in the
+browser with no install, and as a macOS app.
 
-![The Studio](docs/media/04-studio-moments.png)
+![The Studio](docs/media/3/studio-moments.webp)
+
+## In the browser
+
+Open the hosted app, choose a tab, a window or a screen to record, and use your product.
+FrameFlow builds Moments from what changes on screen, because a web page can't see your
+pointer in another tab. Recordings and projects stay in the browser; nothing is uploaded.
+See [docs/web.md](docs/web.md) for how it works, what it can't do and how to deploy it.
+
+```bash
+npm run dev:web     # http://localhost:5199
+npm run build:web   # dist/web, as deployed by vercel.json
+```
+
+The design system and the reasons behind it are in [docs/design-3.md](docs/design-3.md).
+
+## On macOS
 
 You record your screen and stop. FrameFlow opens the result in the Studio, already polished:
 
 - the camera eases toward the moments you interacted with,
 - the cursor glides,
-- the composition sits on a carefully art-directed backdrop.
+- the composition sits on a backdrop you choose.
 
 From there you can choose a different style, camera feel or cursor, and export an MP4. You
 never need to touch a timeline unless you want to.
@@ -30,14 +47,10 @@ export engine. See [docs/redesign.md](docs/redesign.md).
   - select a Moment to jump to it, preview it, or rename it;
   - change its zoom, focus point, motion, transition or timing;
   - turn its camera movement off, delete it, or add a new one.
-- **Five art directions.**
-  - **Editorial**: warm ivory. This is the signature style.
-  - **Studio**: neutral.
-  - **Aura**: luminous colour.
-  - **Canvas**: paper with deterministic grain.
-  - **Midnight**: cinematic dark.
-
-  Each one is previewed live with your own footage, and everything stays adjustable afterwards.
+- **Five styles** (3.0): **Chalk**, **Graphite** (the default), **Slate**, **Night** and
+  **Signal**, the FrameFlow orange. Each one is previewed live with your own footage, and
+  everything stays adjustable afterwards. Projects made with the 2.x styles (Editorial,
+  Studio, Aura, Canvas, Midnight) open and export exactly as before.
 - **Camera Feel.** Choose **Still**, **Calm**, **Follow** (with a steadiness dead zone) or
   **Focus**, then fine-tune intensity, speed, softness and following. Moments you have edited
   always survive a feel change.

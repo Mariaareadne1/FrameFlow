@@ -22,7 +22,7 @@ test('real window capture of a local demo page → Quick Demo → export', async
 
   const { app, page, dir, library } = await launch()
   try {
-    await page.evaluate(() => localStorage.setItem('frameflow.prefs.v2', JSON.stringify({ style: 'editorial', camera: 'follow', countdown: 0, microphone: false })))
+    await page.evaluate(() => localStorage.setItem('frameflow.prefs.v3', JSON.stringify({ style: 'graphite', camera: 'follow', countdown: 0, microphone: false })))
     await page.reload()
     await page.getByTestId('record-demo').click()
     await page.getByRole('radio', { name: 'Windows' }).click()

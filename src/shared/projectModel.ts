@@ -283,7 +283,7 @@ export class ProjectValidationError extends Error {}
 
 const ASPECTS: readonly AspectRatio[] = ['16:9', '9:16', '1:1', '4:3']
 const LEGACY_LEVELS: readonly LegacyAutoZoomLevel[] = ['off', 'subtle', 'dynamic']
-const STYLES: readonly StylePresetId[] = ['studio', 'editorial', 'aura', 'canvas', 'midnight', 'clean', 'minimal', 'colorful', 'custom']
+const STYLES: readonly StylePresetId[] = ['chalk', 'graphite', 'slate', 'night', 'signal', 'studio', 'editorial', 'aura', 'canvas', 'midnight', 'clean', 'minimal', 'colorful', 'custom']
 const FEELS: readonly CameraFeel[] = ['still', 'calm', 'follow', 'focus']
 const EFFECTS: readonly CursorEffect[] = ['natural', 'halo', 'spotlight', 'pulse']
 const HEX = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/

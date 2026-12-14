@@ -18,15 +18,15 @@ export function Button({
     <button
       {...rest}
       className={clsx(
-        'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] font-medium transition-[background,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40',
-        size === 'sm' && 'h-7 px-2.5 text-[12px]',
+        'inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] font-medium transition-[background-color,color,box-shadow,transform] duration-150 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40',
+        size === 'sm' && 'h-8 px-3 text-[12px]',
         size === 'md' && 'h-9 px-3.5 text-[13px]',
-        size === 'lg' && 'h-11 px-5 text-[14px]',
-        variant === 'primary' && 'bg-ink text-paper shadow-[0_1px_2px_rgba(0,0,0,0.12)] hover:bg-[#34353b]',
-        variant === 'secondary' && 'bg-surface text-ink shadow-[var(--shadow-soft)] ring-1 ring-line/70 hover:ring-line',
+        size === 'lg' && 'h-12 px-5 text-[14px]',
+        variant === 'primary' && 'bg-ink text-paper hover:bg-[#2A2D31]',
+        variant === 'secondary' && 'bg-surface text-ink ring-1 ring-line hover:bg-sunk',
         variant === 'ghost' && 'text-ink-2 hover:bg-sunk hover:text-ink',
-        variant === 'accent' && 'bg-lavender-soft text-lavender-ink hover:bg-[#e3dbf2]',
-        variant === 'danger' && 'text-coral-ink hover:bg-coral-soft',
+        variant === 'accent' && 'bg-accent-soft text-accent-ink hover:bg-[#F9D6CA]',
+        variant === 'danger' && 'text-alert-ink hover:bg-alert-soft',
         className,
       )}
     >
@@ -74,7 +74,7 @@ export function Tooltip({ text, children, side = 'bottom' }: { text: string; chi
         <span
           role="tooltip"
           className={clsx(
-            'ff-fade pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[11px] font-medium text-paper shadow-lg',
+            'ff-fade pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 whitespace-nowrap rounded-[6px] bg-ink px-2 py-1 text-[12px] text-paper',
             side === 'bottom' ? 'top-full mt-1.5' : 'bottom-full mb-1.5',
           )}
         >
@@ -112,11 +112,11 @@ export function Segmented<T extends string>({
     else setPill(null)
   }, [value, options.length])
   return (
-    <div ref={ref} role="radiogroup" aria-label={label} className={clsx('relative flex rounded-[12px] bg-sunk p-[3px]', className)}>
+    <div ref={ref} role="radiogroup" aria-label={label} className={clsx('relative flex rounded-[10px] bg-sunk p-[3px]', className)}>
       {pill && (
         <span
           aria-hidden
-          className="absolute bottom-[3px] top-[3px] rounded-[9px] bg-surface shadow-[0_1px_3px_rgba(37,38,43,0.12)] transition-[left,width] duration-200 ease-[var(--ease-out-soft)]"
+          className="absolute bottom-[3px] top-[3px] rounded-[7px] bg-surface shadow-[0_1px_2px_rgba(20,22,25,0.10)] transition-[left,width] duration-200 ease-[var(--ease-out-soft)]"
           style={{ left: pill.left, width: pill.width }}
         />
       )}
@@ -129,8 +129,8 @@ export function Segmented<T extends string>({
           disabled={o.disabled}
           onClick={() => onChange(o.value)}
           className={clsx(
-            'relative z-10 flex flex-1 items-center justify-center gap-1.5 rounded-[9px] px-2.5 font-medium transition-colors disabled:opacity-35',
-            size === 'md' ? 'h-8 text-[12.5px]' : 'h-7 text-[12px]',
+            'relative z-10 flex flex-1 items-center justify-center gap-1.5 rounded-[7px] px-2.5 font-medium transition-colors disabled:opacity-35',
+            size === 'md' ? 'h-8 text-[13px]' : 'h-7 text-[12px]',
             value === o.value ? 'text-ink' : 'text-ink-2 hover:text-ink',
           )}
         >
@@ -170,8 +170,8 @@ export function Slider({
   return (
     <label className={clsx('block', disabled && 'opacity-50')}>
       <div className="mb-1 flex items-baseline justify-between">
-        <span className="text-[12.5px] text-ink">{label}</span>
-        <span className="font-mono text-[11px] tabular-nums text-ink-2">{format ? format(value) : value.toFixed(2)}</span>
+        <span className="text-[13px] text-ink">{label}</span>
+        <span className="font-mono text-[12px] tabular-nums text-ink-2">{format ? format(value) : value.toFixed(2)}</span>
       </div>
       <input
         type="range"
@@ -185,7 +185,7 @@ export function Slider({
         style={{ ['--fill' as string]: `${fill}%` }}
         onChange={(e) => onChange(Number(e.target.value))}
       />
-      {hint && <span className="mt-0.5 block text-[11px] leading-snug text-ink-3">{hint}</span>}
+      {hint && <span className="mt-1 block text-[12px] leading-snug text-ink-3">{hint}</span>}
     </label>
   )
 }
@@ -194,8 +194,8 @@ export function Toggle({ label, checked, onChange, description, disabled }: { la
   return (
     <div className={clsx('flex items-center justify-between gap-4 py-0.5', disabled && 'opacity-50')}>
       <span>
-        <span className="block text-[12.5px] text-ink">{label}</span>
-        {description && <span className="block text-[11.5px] leading-snug text-ink-2">{description}</span>}
+        <span className="block text-[13px] text-ink">{label}</span>
+        {description && <span className="block text-[12px] leading-snug text-ink-2">{description}</span>}
       </span>
       <button
         role="switch"
@@ -211,18 +211,18 @@ export function Toggle({ label, checked, onChange, description, disabled }: { la
   )
 }
 
-/** An inspector group: a quiet small-caps title and spaced controls, no boxes. */
+/** An inspector group: a plain title and spaced controls, no boxes. */
 export function Section({ title, children, action, description }: { title: string; children: ReactNode; action?: ReactNode; description?: string }) {
   return (
-    <section className="px-5 py-4">
+    <section className="px-5 py-4 [&+&]:border-t [&+&]:border-line-soft">
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <h3 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-2">{title}</h3>
-          {description && <p className="mt-0.5 text-[11.5px] leading-snug text-ink-3">{description}</p>}
+          <h3 className="text-[13px] font-medium text-ink">{title}</h3>
+          {description && <p className="mt-1 text-[12px] leading-snug text-ink-3">{description}</p>}
         </div>
         {action}
       </div>
-      <div className="space-y-3.5">{children}</div>
+      <div className="space-y-4">{children}</div>
     </section>
   )
 }
@@ -239,18 +239,18 @@ export function Spinner({ size = 16, className }: { size?: number; className?: s
 }
 
 export function Kbd({ children }: { children: ReactNode }) {
-  return <kbd className="rounded-[5px] bg-sunk px-1.5 py-px font-mono text-[10px] text-ink-2">{children}</kbd>
+  return <kbd className="rounded-[4px] bg-surface px-1.5 py-px font-mono text-[11px] text-ink-2 ring-1 ring-line">{children}</kbd>
 }
 
-export function Badge({ children, tone = 'neutral', className }: { children: ReactNode; tone?: 'neutral' | 'lavender' | 'coral' | 'sage'; className?: string }) {
+export function Badge({ children, tone = 'neutral', className }: { children: ReactNode; tone?: 'neutral' | 'accent' | 'alert' | 'ok'; className?: string }) {
   return (
     <span
       className={clsx(
-        'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10.5px] font-medium',
+        'inline-flex items-center gap-1 rounded-[4px] px-1.5 py-0.5 font-mono text-[11px] leading-4',
         tone === 'neutral' && 'bg-sunk text-ink-2',
-        tone === 'lavender' && 'bg-lavender-soft text-lavender-ink',
-        tone === 'coral' && 'bg-coral-soft text-coral-ink',
-        tone === 'sage' && 'bg-sage-soft text-[#3f6b4c]',
+        tone === 'accent' && 'bg-accent-soft text-accent-ink',
+        tone === 'alert' && 'bg-alert-soft text-alert-ink',
+        tone === 'ok' && 'bg-ok-soft text-ok',
         className,
       )}
     >
@@ -269,9 +269,9 @@ export function ProgressBar({ value, className }: { value: number; className?: s
 
 export function EmptyState({ title, body, action, art }: { title: string; body: string; action?: ReactNode; art?: ReactNode }) {
   return (
-    <div className="flex flex-col items-center rounded-[var(--radius-card)] bg-surface/60 px-8 py-14 text-center">
+    <div className="flex flex-col items-center rounded-[var(--radius-card)] border border-dashed border-line px-8 py-16 text-center">
       {art}
-      <h3 className="font-display mt-5 text-[26px] leading-tight text-ink">{title}</h3>
+      <h3 className="font-display mt-4 text-[20px] leading-tight text-ink">{title}</h3>
       <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-ink-2">{body}</p>
       {action && <div className="mt-6">{action}</div>}
     </div>
@@ -309,7 +309,7 @@ export function Menu({ trigger, items, align = 'right', label }: { trigger: (pro
     <div ref={ref} className="relative">
       {trigger({ onClick: () => setOpen((o) => !o), 'aria-expanded': open })}
       {open && (
-        <div role="menu" aria-label={label} className={clsx('ff-rise absolute top-full z-40 mt-1 min-w-[180px] rounded-[12px] bg-surface p-1 shadow-[var(--shadow-lift)] ring-1 ring-line/60', align === 'right' ? 'right-0' : 'left-0')}>
+        <div role="menu" aria-label={label} className={clsx('ff-rise absolute top-full z-40 mt-1 min-w-[180px] rounded-[12px] bg-surface p-1 shadow-[var(--shadow-lift)] ring-1 ring-line', align === 'right' ? 'right-0' : 'left-0')}>
           {items.map((it) => (
             <button
               key={it.label}
@@ -319,7 +319,7 @@ export function Menu({ trigger, items, align = 'right', label }: { trigger: (pro
                 setOpen(false)
                 it.onSelect()
               }}
-              className={clsx('flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-left text-[12.5px] hover:bg-sunk', it.danger ? 'text-coral-ink' : 'text-ink')}
+              className={clsx('flex h-8 w-full items-center gap-2 rounded-[8px] px-2 text-left text-[13px] hover:bg-sunk', it.danger ? 'text-alert-ink' : 'text-ink')}
             >
               {it.icon}
               {it.label}

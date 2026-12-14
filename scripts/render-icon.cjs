@@ -4,16 +4,13 @@ const { app, BrowserWindow } = require('electron')
 const { writeFileSync } = require('node:fs')
 const { join } = require('node:path')
 
+// Flat graphite tile, chalk viewfinder corners and the signal-orange point. No gradients or glow.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa3ff"/><stop offset="1" stop-color="#4b4be0"/></linearGradient>
-    <radialGradient id="glow" cx="0.25" cy="0.15" r="0.9"><stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-    <filter id="s" x="-60%" y="-60%" width="220%" height="240%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity="0.35"/></filter>
-  </defs>
-  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#g)"/>
-  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#glow)"/>
-  <rect x="268" y="330" width="488" height="352" rx="56" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="34"/>
-  <rect x="390" y="420" width="244" height="178" rx="36" fill="#fff" filter="url(#s)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#141619"/>
+  <g transform="translate(100 100) scale(25.75)" fill="none" stroke="#F5F6F7" stroke-width="2.2" stroke-linecap="round">
+    <path d="M8 13V9.5A1.5 1.5 0 0 1 9.5 8H13M19 8h3.5A1.5 1.5 0 0 1 24 9.5V13M24 19v3.5a1.5 1.5 0 0 1-1.5 1.5H19M13 24H9.5A1.5 1.5 0 0 1 8 22.5V19"/>
+  </g>
+  <circle cx="${100 + 18 * 25.75}" cy="${100 + 14 * 25.75}" r="${3.2 * 25.75}" fill="#E5471B"/>
 </svg>`
 
 app.whenReady().then(async () => {

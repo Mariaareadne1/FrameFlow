@@ -24,10 +24,11 @@ export type AspectRatio = '16:9' | '9:16' | '1:1' | '4:3'
 export type LegacyAutoZoomLevel = 'off' | 'subtle' | 'dynamic'
 /** How the automatic camera behaves. */
 export type CameraFeel = 'still' | 'calm' | 'follow' | 'focus'
-/** 2.0 art directions. Legacy 0.1 ids remain valid so old projects keep their identity. */
-export type StyleId = 'studio' | 'editorial' | 'aura' | 'canvas' | 'midnight'
+/** Art directions. 2.x and 0.1 ids remain valid so old projects keep their identity. */
+export type StyleId = 'chalk' | 'graphite' | 'slate' | 'night' | 'signal'
+export type Legacy2StyleId = 'studio' | 'editorial' | 'aura' | 'canvas' | 'midnight'
 export type LegacyStyleId = 'clean' | 'minimal' | 'colorful'
-export type StylePresetId = StyleId | LegacyStyleId | 'custom'
+export type StylePresetId = StyleId | Legacy2StyleId | LegacyStyleId | 'custom'
 export type CursorEffect = 'natural' | 'halo' | 'spotlight' | 'pulse'
 /** 'snappy' is the 0.1 exponential ease-out (kept for old projects); 'crisp' is its 2.0 successor. */
 export type EasingId = 'smooth' | 'crisp' | 'snappy' | 'linear'
@@ -185,6 +186,11 @@ export interface Project {
 /** Recorded cursor telemetry, stored next to the recording as JSON. */
 export interface CursorTrack {
   version: number
+  /**
+   * 'telemetry': pointer samples and clicks recorded by the desktop helper.
+   * 'activity': no pointer data; `clicks` are on-screen changes found in the video (web app).
+   */
+  source?: 'telemetry' | 'activity'
   /** Samples sorted by t; t in source seconds, x/y normalized to the video frame. */
   samples: CursorSample[]
   clicks: ClickEvent[]
@@ -201,6 +207,8 @@ export interface ClickEvent {
   x: number
   y: number
   button: 'left' | 'right'
+  /** 'change': found from on-screen activity rather than a recorded click. */
+  kind?: 'click' | 'change'
 }
 
 export interface RecentProject {

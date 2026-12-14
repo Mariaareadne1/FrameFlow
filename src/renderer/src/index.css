@@ -1,44 +1,45 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter/index.css";
-@import "@fontsource/instrument-serif/400.css";
-@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
+/* The web build roots Vite at src/web, so name the sources explicitly. */
+@source "./";
 
 /*
- * FrameFlow 2.0 — Editorial Studio design tokens.
- * Warm paper surfaces, ink text, lavender for selection, coral for recording and cuts.
+ * FrameFlow tokens. The studio is an edit bay: cool graphite surfaces that stay out of the
+ * way of the footage, one signal orange (the tally light) for recording, selection and the
+ * primary mark, and a quiet red for cuts and errors. See docs/design-system.md.
  */
 @theme {
-  --color-paper: #f7f5f0;
+  --color-paper: #f5f6f7;
   --color-surface: #ffffff;
-  --color-sunk: #efeee9;
-  --color-sunk-2: #e7e5df;
-  --color-ink: #25262b;
-  --color-ink-2: #6e6e75;
-  --color-ink-3: #a3a3a8;
-  --color-line: #dfded8;
-  --color-line-soft: #e9e8e3;
-  --color-lavender: #aa9acf;
-  --color-lavender-ink: #6c5a9c;
-  --color-lavender-soft: #ece7f6;
-  --color-coral: #e7a99a;
-  --color-coral-ink: #b4604c;
-  --color-coral-soft: #f8e6e1;
-  --color-sage: #7fa38a;
-  --color-sage-soft: #e3eee6;
+  --color-sunk: #eceef0;
+  --color-sunk-2: #e1e4e7;
+  --color-ink: #141619;
+  --color-ink-2: #4b5159;
+  --color-ink-3: #6a7179;
+  --color-line: #d9dde1;
+  --color-line-soft: #e6e9ec;
+  --color-accent: #e5471b;
+  --color-accent-ink: #b5360c;
+  --color-accent-soft: #fde9e2;
+  --color-alert: #c9372c;
+  --color-alert-ink: #a12a20;
+  --color-alert-soft: #fbe7e5;
+  --color-ok: #2f8f5b;
+  --color-ok-soft: #e3f2ea;
 
-  --font-sans: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --radius-control: 10px;
-  --radius-card: 16px;
-  --radius-sheet: 22px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-sheet: 16px;
 
-  --shadow-soft: 0 1px 2px rgba(37, 38, 43, 0.04), 0 4px 16px -6px rgba(37, 38, 43, 0.08);
-  --shadow-lift: 0 2px 6px rgba(37, 38, 43, 0.05), 0 18px 40px -16px rgba(37, 38, 43, 0.22);
-  --shadow-canvas: 0 2px 6px rgba(60, 48, 30, 0.06), 0 30px 70px -30px rgba(60, 48, 30, 0.35);
+  --shadow-soft: 0 1px 2px rgba(20, 22, 25, 0.05);
+  --shadow-lift: 0 8px 24px rgba(20, 22, 25, 0.08), 0 1px 2px rgba(20, 22, 25, 0.06);
+  --shadow-canvas: 0 1px 2px rgba(20, 22, 25, 0.06), 0 24px 48px -24px rgba(20, 22, 25, 0.28);
 
-  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
@@ -57,7 +58,6 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 13px;
-  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
   user-select: none;
   overflow: hidden;
@@ -73,7 +73,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-lavender);
+  outline: 2px solid var(--color-accent);
   outline-offset: 2px;
 }
 
@@ -84,13 +84,14 @@ textarea {
   -webkit-app-region: no-drag;
 }
 
+/* Headings: the interface family at 500, tightened only at display sizes. */
 .font-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.015em;
 }
 
-/* Range input: thin ink track with a lavender fill and a soft white knob. */
+/* Range input: thin ink track with an ink fill and a white knob. */
 input[type="range"].ff-range {
   -webkit-appearance: none;
   appearance: none;
@@ -134,7 +135,7 @@ input[type="range"].ff-range:disabled {
 @keyframes ff-rise {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -184,27 +185,14 @@ input[type="range"].ff-range:disabled {
   animation: ff-pulse 1.4s ease-in-out infinite;
 }
 
-@keyframes ff-shimmer {
-  from {
-    background-position: -200px 0;
-  }
-  to {
-    background-position: 200px 0;
-  }
-}
 .ff-shimmer {
-  background: linear-gradient(90deg, var(--color-sunk) 0%, var(--color-line-soft) 50%, var(--color-sunk) 100%);
-  background-size: 400px 100%;
-  animation: ff-shimmer 1.2s linear infinite;
+  background: var(--color-sunk);
 }
 
 .ff-lift {
-  transition:
-    transform 200ms var(--ease-out-soft),
-    box-shadow 200ms var(--ease-out-soft);
+  transition: box-shadow 160ms var(--ease-out-soft);
 }
 .ff-lift:hover {
-  transform: translateY(-2px);
   box-shadow: var(--shadow-lift);
 }
 

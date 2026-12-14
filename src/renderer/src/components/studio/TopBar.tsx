@@ -48,10 +48,10 @@ export function TopBar() {
             else setName(project.name)
           }}
           onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-          className="font-display w-[360px] truncate rounded-md bg-transparent px-2 text-center text-[21px] leading-7 text-ink outline-none hover:bg-sunk/60 focus:bg-surface focus:ring-2 focus:ring-lavender"
+          className="w-[360px] truncate rounded-[6px] bg-transparent px-2 text-center text-[14px] font-medium leading-7 text-ink outline-none hover:bg-sunk/60 focus:bg-surface focus:ring-2 focus:ring-accent"
         />
-        <span className="text-[11px] leading-4 text-ink-3" data-testid="save-state" title={saveError ?? undefined}>
-          {saveError ? <span className="text-coral-ink">Not saved</span> : dirty ? 'Saving…' : 'Saved'}
+        <span className="font-mono text-[12px] leading-4 text-ink-3" data-testid="save-state" title={saveError ?? undefined}>
+          {saveError ? <span className="text-alert-ink">Not saved</span> : dirty ? 'Saving…' : 'Saved'}
         </span>
       </div>
       <div className="no-drag flex items-center justify-end gap-1">
