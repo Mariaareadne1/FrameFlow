@@ -4,7 +4,7 @@ import { AUTO_ZOOM_PARAMS, generateAutoZooms } from '@shared/engine/autoZoom'
 import { cameraAt, effectiveZooms } from '@shared/engine/camera'
 import { buildCameraPath, buildSmoothPath, cameraSmoothTime, parseCursorTrack, pathAt } from '@shared/engine/cursor'
 import { applyStyle, createProject, customizeLook, parseProject, setCameraFeel, setCursorEffect, tuneCamera, updateZoom } from '@shared/projectModel'
-import { BACKGROUND_PRESETS, STYLE_PRESETS } from '@shared/styles'
+import { BACKGROUND_PRESETS, STYLE_PRESETS, findBackgroundPreset } from '@shared/styles'
 import { PROJECT_FORMAT_VERSION, type CameraFeel, type MediaInfo, type Project } from '@shared/project'
 import { DEMO_SCRIPT, scriptedTrack } from '../support/synthetic'
 
@@ -161,6 +161,10 @@ describe('Follow dead zone', () => {
 describe('styles and cursor treatments', () => {
   test('five art directions with real backdrop presets', () => {
     expect(STYLE_PRESETS.map((s) => s.id).sort()).toEqual(['chalk', 'graphite', 'night', 'signal', 'slate'])
+    // Backdrop ids never collide: a 0.1 project saved with "graphite" keeps the 0.1 backdrop.
+    const ids = BACKGROUND_PRESETS.map((b) => b.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(findBackgroundPreset('graphite').group).toBe('classic')
     for (const s of STYLE_PRESETS) {
       if (s.background.kind === 'preset') expect(BACKGROUND_PRESETS.some((b) => b.id === (s.background as { presetId: string }).presetId)).toBe(true)
     }

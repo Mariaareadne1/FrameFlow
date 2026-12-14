@@ -64,7 +64,7 @@ test('visual styles: five art directions render distinctly into real exports', a
     expect(corner.signal![0]).toBeGreaterThan(corner.signal![2] + 120) // orange
 
     // Custom adjustments after a preset, across aspect ratios.
-    await page.getByTestId('style-editorial').click()
+    await page.getByTestId('style-graphite').click()
     await page.getByRole('slider', { name: 'Padding' }).fill('0.2')
     expect((await savedProject(page, library)).json.style).toBe('custom')
     await page.getByTestId('design-panel').getByRole('radio', { name: '9:16' }).click()

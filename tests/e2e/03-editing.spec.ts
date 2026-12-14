@@ -64,7 +64,7 @@ test('editing: trims, manual zooms, styling — preview and exports stay in sync
     await page.getByRole('slider', { name: 'Padding' }).fill('0.2')
     await page.waitForTimeout(150)
     const edge = await previewPixel(page, 0.5, 0.15) // inside the 20% padding band → background
-    expect(edge[2]!).toBeGreaterThan(200)
+    expect(edge[2]!).toBeGreaterThan(edge[0]! + 80) // the #1f5f8b backdrop
 
     // --- Trim: cut 5s..10s via the Cut tool + inspector ---
     await openPanel(page, 'timeline')
@@ -97,7 +97,7 @@ test('editing: trims, manual zooms, styling — preview and exports stay in sync
     }
     const f = frameAt(trimmedOut, 1, 960, 540)
     const bg = pixel(f, 5, 270)
-    expect(bg[2]).toBeGreaterThan(200)
+    expect(bg[2]!).toBeGreaterThan(bg[0]! + 80) // the #1f5f8b backdrop
     // Video sits where the shared layout says it should.
     const inside = pixel(f, rect.x + 400 * rect.scale, rect.y + 900 * rect.scale)
     expect(inside[0]).toBeGreaterThan(200)

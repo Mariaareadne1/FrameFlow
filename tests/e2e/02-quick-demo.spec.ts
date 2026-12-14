@@ -68,20 +68,20 @@ test('Quick Demo: record → automatic Moments → export → Timeline → edit 
     expect(frameDiff(frameAt(quickOut, 0.05, 480, 270), frameAt(stillOut, 0.05, 480, 270))).toBeLessThan(3)
     await page.getByTestId('feel-calm').click()
 
-    // 5. Quick Demo choices drive the export: Aura style in portrait.
+    // 5. Quick Demo choices drive the export: Signal style in portrait.
     await openPanel(page, 'design')
-    await page.getByTestId('style-aura').click()
+    await page.getByTestId('style-signal').click()
     await page.getByTestId('design-panel').getByRole('radio', { name: '9:16' }).click()
     const portraitOut = join(dir, 'quick-portrait.mp4')
     await exportVia(page, app, portraitOut)
     const p = probe(portraitOut)
     expect([p.width, p.height]).toEqual([1080, 1920])
     const pf = frameAt(portraitOut, 1, 270, 480)
-    const [r, g, b] = pixel(pf, 20, 20) // lavender bloom in the corner
-    expect(b).toBeGreaterThan(g)
-    expect(r).toBeGreaterThan(140)
+    const [r, , b] = pixel(pf, 20, 20) // the Signal orange in the corner
+    expect(r).toBeGreaterThan(200)
+    expect(r).toBeGreaterThan(b + 120)
     savePng(portraitOut, extreme.zoomed, join(ARTIFACTS, 'quick-export-portrait.png'), 540)
-    await page.getByTestId('style-editorial').click()
+    await page.getByTestId('style-graphite').click()
     await page.getByTestId('design-panel').getByRole('radio', { name: '16:9' }).click()
 
     // 6. The Timeline shows the very same Moments.

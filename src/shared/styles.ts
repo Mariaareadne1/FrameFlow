@@ -23,40 +23,43 @@ export interface BackgroundPreset {
 }
 
 /**
- * The FrameFlow backdrops: flat fields with a slight tone shift inside one hue, no colour
- * washes, no grain. Footage carries the colour; the backdrop frames it.
+ * The FrameFlow backdrops. Their ids carry an `ff-` prefix: 0.1 already used `graphite`,
+ * and an old project must keep the backdrop it was made with.
+ *
+ * Flat fields with a slight tone shift inside one hue, no colour washes, no grain. Footage
+ * carries the colour; the backdrop frames it.
  */
 export const SIGNATURE_BACKGROUNDS: readonly BackgroundPreset[] = [
   {
-    id: 'chalk',
+    id: 'ff-chalk',
     name: 'Chalk',
     group: 'signature',
     base: '#F1F3F5',
     layers: [{ type: 'linear', angle: 180, stops: [[0, '#F6F7F9'], [1, '#EBEEF1']] }],
   },
   {
-    id: 'graphite',
+    id: 'ff-graphite',
     name: 'Graphite',
     group: 'signature',
     base: '#D9DCE0',
     layers: [{ type: 'linear', angle: 180, stops: [[0, '#E2E5E8'], [1, '#D1D5DA']] }],
   },
   {
-    id: 'slate',
+    id: 'ff-slate',
     name: 'Slate',
     group: 'signature',
     base: '#4A525C',
     layers: [{ type: 'linear', angle: 180, stops: [[0, '#535C67'], [1, '#414952']] }],
   },
   {
-    id: 'night',
+    id: 'ff-night',
     name: 'Night',
     group: 'signature',
     base: '#121417',
     layers: [{ type: 'linear', angle: 180, stops: [[0, '#191B1F'], [1, '#0D0E11']] }],
   },
   {
-    id: 'signal',
+    id: 'ff-signal',
     name: 'Signal',
     group: 'signature',
     base: '#E5471B',
@@ -241,35 +244,35 @@ export const STYLE_PRESETS: readonly StylePreset[] = [
     id: 'chalk',
     name: 'Chalk',
     description: 'Near white, a thin shadow',
-    background: { kind: 'preset', presetId: 'chalk' },
+    background: { kind: 'preset', presetId: 'ff-chalk' },
     frame: { padding: 0.08, radius: 12, shadow: 0.45, scale: 1, shadowTint: '#14161A' },
   },
   {
     id: 'graphite',
     name: 'Graphite',
     description: 'Mid grey, reads on any page',
-    background: { kind: 'preset', presetId: 'graphite' },
+    background: { kind: 'preset', presetId: 'ff-graphite' },
     frame: { padding: 0.08, radius: 12, shadow: 0.5, scale: 1, shadowTint: '#14161A' },
   },
   {
     id: 'slate',
     name: 'Slate',
     description: 'Cool dark grey',
-    background: { kind: 'preset', presetId: 'slate' },
+    background: { kind: 'preset', presetId: 'ff-slate' },
     frame: { padding: 0.075, radius: 12, shadow: 0.55, scale: 1, shadowTint: '#0B0D10' },
   },
   {
     id: 'night',
     name: 'Night',
     description: 'Almost black, for bright apps',
-    background: { kind: 'preset', presetId: 'night' },
+    background: { kind: 'preset', presetId: 'ff-night' },
     frame: { padding: 0.07, radius: 12, shadow: 0.5, scale: 1, shadowTint: '#000000' },
   },
   {
     id: 'signal',
     name: 'Signal',
     description: 'The FrameFlow orange',
-    background: { kind: 'preset', presetId: 'signal' },
+    background: { kind: 'preset', presetId: 'ff-signal' },
     frame: { padding: 0.085, radius: 12, shadow: 0.5, scale: 1, shadowTint: '#3A1204' },
   },
 ]
